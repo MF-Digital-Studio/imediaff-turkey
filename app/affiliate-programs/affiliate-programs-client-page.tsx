@@ -35,30 +35,40 @@ export default function AffiliateProgramsClientPage() {
 
       {/* ── SECTION 1: HERO ── */}
       <section
-        className="relative min-h-[90vh] flex items-center pt-32 pb-20 border-b border-black/10 bg-white"
+        className="relative min-h-[90vh] flex items-center pt-32 pb-20 border-b border-black/10"
+        style={{
+          background: "linear-gradient(135deg, #FE9417 0%, #F97F00 60%, #FE9417 100%)",
+        }}
       >
-        
+        {/* Subtle highlight overlay for depth */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse at 30% 40%, rgba(255,255,255,0.12) 0%, transparent 60%), radial-gradient(ellipse at 80% 70%, rgba(0,0,0,0.06) 0%, transparent 50%)",
+          }}
+        />
+
         <div className="mx-auto max-w-[1600px] px-6 md:px-10 w-full relative z-10">
           <div className="max-w-5xl">
             <motion.div {...fadeUp(0)}>
 
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-black/50 mb-6">
-                / Performans Pazarlaması
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60 mb-6">
+                / AFFILIATE PROGRAMLARI
               </p>
-              <h1 className="font-display text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.04em] mb-8 text-black text-balance font-sans">
-                <span className="bg-gradient-to-r from-[#FE9417] to-[#C8B2F8] bg-clip-text text-transparent font-sans">
-                  Etkinizi Kazanca Dönüştürün.
-                </span>
+              <h1 className="font-display text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.04em] mb-8 text-white text-balance font-sans">
+                Etkinizi Ölçülebilir<br />
+                <span className="text-white">Kazanca Dönüştürün.</span>
               </h1>
-              <p className="max-w-3xl text-lg md:text-xl leading-relaxed text-black/60 mb-12 font-sans text-balance">
-                İçerik üreticilerini e-ticaret platformu Trendyol ile buluşturuyoruz. Uçtan uca imediaff tarafından yönetilen, şeffaf ve komisyon odaklı affiliate (satış ortaklığı) ağına katılın.
+              <p className="max-w-3xl text-lg md:text-xl leading-relaxed text-white/80 mb-12 font-sans text-balance">
+                iMediaff Türkiye, içerik üreticilerini performans odaklı affiliate programlarıyla buluşturur. Takip edilebilir linkler, kampanya yönlendirmeleri ve operasyonel destekle içerik üretiminizi sürdürülebilir bir gelir modeline dönüştürmenize yardımcı olur.
               </p>
             </motion.div>
 
             <motion.div {...fadeUp(0.15)} className="flex flex-col sm:flex-row items-center gap-4">
               <Link
                 href="/contact"
-                className="group relative inline-flex items-center justify-center rounded-full px-8 py-4 font-semibold text-[#111111] transition-all hover:scale-105 bg-gradient-to-br from-[#FE9417] to-[#C8B2F8] shadow-[0_4px_14px_0_rgba(255,161,1,0.25)] hover:shadow-[0_6px_20px_rgba(255,161,1,0.4)] w-full sm:w-auto font-bold"
+                className="group relative inline-flex items-center justify-center rounded-full px-8 py-4 font-bold text-[#111111] bg-white hover:bg-white/90 transition-all hover:scale-105 shadow-[0_4px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_6px_28px_rgba(0,0,0,0.2)] w-full sm:w-auto"
               >
                 Başvuru Yap
               </Link>
@@ -76,7 +86,7 @@ export default function AffiliateProgramsClientPage() {
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance">
               Trendyol TrendFam <br />
-              <span className="bg-gradient-to-r from-[#FE9417] to-[#C8B2F8] bg-clip-text text-transparent">
+              <span className="text-[#FE9417]">
                 Resmi Partner Ajansı.
               </span>
             </h2>
@@ -93,13 +103,13 @@ export default function AffiliateProgramsClientPage() {
                   <div className="flex items-center gap-3">
                     <img
                       src="/logos/trendyol-logo.png"
-                      alt="trendyol"
+                      alt="Trendyol logosu"
                       className="h-6 w-auto object-contain brightness-0 invert"
                     />
-                    <span className="text-[#111111] text-lg font-bold">×</span>
+                    <span className="text-white text-lg font-bold">×</span>
                     <img
                       src="/logos/imediaff-global-logo.png"
-                      alt="imediaff"
+                      alt="iMediaff logosu"
                       className="h-8 w-auto object-contain rounded"
                     />
                   </div>
@@ -107,12 +117,15 @@ export default function AffiliateProgramsClientPage() {
                     Resmi Partner Ajans
                   </span>
                 </div>
-                <p className="text-[#111111] leading-relaxed font-sans mb-8">
-                  TrendFam, Trendyol'un resmi komisyon bazlı içerik üreticisi programıdır. imediaff, bu profesyonel ağın ana partnerlerinden biri olarak; bireysel başvuruların onay süreçlerini hızlandırır, daha yüksek komisyon imkanları sunar ve tüm süreci profesyonel kurumsal güvence altına alır.
+                <p className="text-white leading-relaxed font-sans mb-8">
+                  iMediaff Türkiye, Trendyol TrendFam affiliate programı kapsamında içerik üreticilerine başvuru, yönlendirme ve operasyonel süreçlerde destek sağlar. İçerik üreticileri; kampanya dönemleri, link paylaşımı, performans takibi ve program kuralları konusunda daha düzenli bir yapı ile ilerleyebilir.
                 </p>
-                <div className="flex flex-wrap gap-2 mb-10">
-                  {["Türkiye", "Ekosistem", "Performans"].map((reg) => (
-                    <span key={reg} className="inline-flex items-center gap-1.5 border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs font-semibold text-[#111111]">
+                <p className="text-white/80 leading-relaxed font-sans text-sm mb-8">
+                  Amacımız, içerik üreticilerinin yalnızca link paylaşmasını değil; doğru kampanya, doğru içerik formatı ve doğru takip sistemiyle daha verimli sonuçlar elde etmesini sağlamaktır.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {["Program yönlendirmesi", "Kampanya bilgilendirmesi", "Performans takibi", "Operasyonel destek"].map((reg) => (
+                    <span key={reg} className="inline-flex items-center gap-1.5 border border-white/30 rounded-lg px-3 py-1.5 text-xs font-semibold text-white">
                       <span className="w-1 h-1 rounded-full bg-white" />
                       {reg}
                     </span>
@@ -132,17 +145,17 @@ export default function AffiliateProgramsClientPage() {
                     <Trophy className="w-8 h-8 text-[#FE9417]" />
                   </div>
                   <span className="inline-flex bg-[#FE9417]/10 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-[#FE9417] font-bold rounded-full">
-                    Genişleyen Kapsam
+                    Performans Odaklı
                   </span>
                 </div>
                 <h3 className="font-display text-3xl font-bold tracking-tight mb-4">
-                  Sınırları Aşan Kazanç
+                  Şeffaf Raporlama ile Takip Edilebilir Gelir
                 </h3>
                 <p className="text-[#555555] leading-relaxed font-sans mb-8">
-                  Trendyol ekosisteminde yalnızca Türkiye değil, aynı zamanda yurtdışı siparişlerden ve özel marka anlaşmalarından (Brand Offers) da komisyon kazanma şansı yakalarsınız. Doğru strateji ile kazancınızı maksimize ediyoruz.
+                  Affiliate gelir modeli; takip edilebilir linkler, kampanya bazlı yönlendirmeler ve ölçülebilir performans verileri üzerine inşa edilmiştir. Her adım kayıt altında tutulur, süreç şeffaf biçimde aktarılır.
                 </p>
                 <ul className="space-y-3">
-                  {["Özel Marka Teklifleri", "Ekstra Kategori Komisyonları", "Kampanya Dönemi Bonusları"].map((item) => (
+                  {["Ölçülebilir performans raporlaması", "Kampanya bazlı yönlendirme", "Şeffaf komisyon takibi"].map((item) => (
                     <li key={item} className="flex items-center gap-3">
                       <Sparkles className="w-4 h-4 text-[#FE9417]" />
                       <span className="text-sm font-semibold">{item}</span>
@@ -155,26 +168,26 @@ export default function AffiliateProgramsClientPage() {
         </div>
       </section>
 
-      {/* ── SECTION 3: TRENDYOL / TRENDFAM PROGRAMS ── */}
-      <section id="trendyol-programs" className="py-24 md:py-32 bg-[#FE9417] text-[#111111] relative overflow-hidden">
+      {/* ── SECTION 3: HOW YOU EARN ── */}
+      <section id="trendyol-programs" className="py-24 md:py-32 bg-[#FE9417] text-white relative overflow-hidden">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <motion.div {...fadeUp(0)} className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#555555]">
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">
                 / Kazanç Modeli
               </p>
-              <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-[#111111] text-balance">
-                Nasıl <br />
-                Kazanacaksınız?
+              <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-white text-balance">
+                Affiliate Geliri <br />
+                Nasıl Oluşur?
               </h2>
-              <p className="mt-6 max-w-2xl text-base md:text-lg text-[#111111] font-sans">
-                TrendFam programı kapsamında içerik üreticileri farklı linkleme stratejileriyle kazanç sağlar.
+              <p className="mt-6 max-w-2xl text-base md:text-lg text-white/80 font-sans">
+                Affiliate gelir modeli, size özel takip linkleri üzerinden oluşan performansa dayanır. Kullanıcılar paylaştığınız linkler üzerinden alışveriş yaptığında, program kuralları kapsamında komisyon kazanımı oluşabilir.
               </p>
             </div>
             <div className="flex-shrink-0">
               <img
                 src="/logos/trendyol-logo.png"
-                alt="trendyol"
+                alt="Trendyol logosu"
                 className="w-[180px] h-auto object-contain brightness-0 invert"
               />
             </div>
@@ -184,29 +197,29 @@ export default function AffiliateProgramsClientPage() {
             {/* Card A: In-Link */}
             <motion.div
               {...fadeUp(0.1)}
-              className="group relative rounded-3xl p-8 md:p-10 bg-black/5 backdrop-blur-sm border border-[#E5E5E5] hover:bg-white/20 transition-all duration-500 flex flex-col justify-between h-full"
+              className="group relative rounded-3xl p-8 md:p-10 bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-500 flex flex-col justify-between h-full"
             >
               <div>
                 <div className="flex justify-between items-start mb-6">
-                  <h3 className="font-display text-2xl font-bold text-[#111111] tracking-tight">
-                    In-Link Komisyonu
+                  <h3 className="font-display text-2xl font-bold text-white tracking-tight">
+                    In Link Komisyonu
                   </h3>
-                  <Link2 className="w-6 h-6" />
+                  <Link2 className="w-6 h-6 text-white" />
                 </div>
-                <p className="font-mono text-[10px] text-[#555555] font-bold uppercase tracking-wider mb-6">Doğrudan Ürün Linki</p>
-                <p className="text-[#111111] leading-relaxed font-sans mb-8 text-sm">
-                  Paylaştığınız koleksiyondaki veya doğrudan linkteki ürünü satın alan kullanıcılardan elde ettiğiniz temel komisyon modelidir. Kategorisine göre en yüksek oranda kazanç sağlar.
+                <p className="font-mono text-[10px] text-white/60 font-bold uppercase tracking-wider mb-6">Doğrudan Ürün Linki</p>
+                <p className="text-white leading-relaxed font-sans mb-8 text-sm">
+                  İçeriklerinizde paylaştığınız size özel affiliate linkleri üzerinden gerçekleşen uygun alışverişler, program kuralları kapsamında komisyon kazandırabilir.
                 </p>
 
-                <div className="space-y-4 border-t border-[#E5E5E5] pt-6 mb-10">
+                <div className="space-y-4 border-t border-white/20 pt-6 mb-10">
                   {[
-                    "Kategoriye göre değişen yüksek oranlar",
-                    "Doğrudan hedefli satın alma",
-                    "Koleksiyon üzerinden toplu ürün yönlendirme"
+                    "Size özel takip linkleri",
+                    "Ürün ve kampanya yönlendirmeleri",
+                    "Performansa dayalı gelir modeli"
                   ].map((feat, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <Sparkles className="w-4 h-4 text-[#111111] mt-0.5 flex-shrink-0" />
-                      <span className="text-xs text-[#555555] font-medium leading-relaxed">{feat}</span>
+                      <Sparkles className="w-4 h-4 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-xs text-white/80 font-medium leading-relaxed">{feat}</span>
                     </div>
                   ))}
                 </div>
@@ -216,29 +229,29 @@ export default function AffiliateProgramsClientPage() {
             {/* Card B: Out-Link */}
             <motion.div
               {...fadeUp(0.2)}
-              className="group relative rounded-3xl p-8 md:p-10 bg-black/5 backdrop-blur-sm border border-[#E5E5E5] hover:bg-white/20 transition-all duration-500 flex flex-col justify-between h-full"
+              className="group relative rounded-3xl p-8 md:p-10 bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-500 flex flex-col justify-between h-full"
             >
               <div>
                 <div className="flex justify-between items-start mb-6">
-                  <h3 className="font-display text-2xl font-bold text-[#111111] tracking-tight">
-                    Out-Link Komisyonu
+                  <h3 className="font-display text-2xl font-bold text-white tracking-tight">
+                    Out Link Komisyonu
                   </h3>
-                  <Globe className="w-6 h-6" />
+                  <Globe className="w-6 h-6 text-white" />
                 </div>
-                <p className="font-mono text-[10px] text-[#555555] font-bold uppercase tracking-wider mb-6">Farklı Ürün Alışverişi</p>
-                <p className="text-[#111111] leading-relaxed font-sans mb-8 text-sm">
-                  Takipçiniz paylaştığınız linke tıklar ancak o ürün yerine Trendyol'dan başka bir ürün satın alırsa da komisyon kazanırsınız. Sadece trafiği yönlendirmeniz bile yeterlidir.
+                <p className="font-mono text-[10px] text-white/60 font-bold uppercase tracking-wider mb-6">Yönlendirme Bazlı Takip</p>
+                <p className="text-white leading-relaxed font-sans mb-8 text-sm">
+                  Kullanıcının linkiniz üzerinden platforma yönlendikten sonra yaptığı uygun alışverişler, belirlenen program kapsamına göre ayrıca değerlendirilebilir.
                 </p>
 
-                <div className="space-y-4 border-t border-[#E5E5E5] pt-6 mb-10">
+                <div className="space-y-4 border-t border-white/20 pt-6 mb-10">
                   {[
-                    "Kullanıcının sepetindeki diğer ürünlerden kazanç",
-                    "Takip penceresi süresince geçerli oranlar",
-                    "Trafik kalitesine bağlı yüksek gelir potansiyeli"
+                    "Yönlendirme bazlı takip",
+                    "Program kurallarına bağlı komisyon",
+                    "Kampanya dönemlerine göre değişebilen yapı"
                   ].map((feat, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <Trophy className="w-4 h-4 text-[#111111] mt-0.5 flex-shrink-0" />
-                      <span className="text-xs text-[#555555] font-medium leading-relaxed">{feat}</span>
+                      <Trophy className="w-4 h-4 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-xs text-white/80 font-medium leading-relaxed">{feat}</span>
                     </div>
                   ))}
                 </div>
@@ -248,29 +261,29 @@ export default function AffiliateProgramsClientPage() {
             {/* Card C: Brand Offers */}
             <motion.div
               {...fadeUp(0.3)}
-              className="group relative rounded-3xl p-8 md:p-10 bg-black/5 backdrop-blur-sm border border-[#E5E5E5] hover:bg-white/20 transition-all duration-500 flex flex-col justify-between h-full"
+              className="group relative rounded-3xl p-8 md:p-10 bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-500 flex flex-col justify-between h-full"
             >
               <div>
                 <div className="flex justify-between items-start mb-6">
-                  <h3 className="font-display text-2xl font-bold text-[#111111] tracking-tight">
+                  <h3 className="font-display text-2xl font-bold text-white tracking-tight">
                     Marka Teklifleri
                   </h3>
-                  <Award className="w-6 h-6" />
+                  <Award className="w-6 h-6 text-white" />
                 </div>
-                <p className="font-mono text-[10px] text-[#555555] font-bold uppercase tracking-wider mb-6">Brand Offers</p>
-                <p className="text-[#111111] leading-relaxed font-sans mb-8 text-sm">
-                  Markaların belirlediği özel komisyon oranlarıyla standart affiliate gelirinin üzerine çıkarsınız. Genişletilmiş takip penceresi sayesinde günlerce komisyon işlemeye devam eder.
+                <p className="font-mono text-[10px] text-white/60 font-bold uppercase tracking-wider mb-6">Kampanya Bazlı Fırsatlar</p>
+                <p className="text-white leading-relaxed font-sans mb-8 text-sm">
+                  Uygun içerik üreticileri, kampanya dönemlerinde marka iş birlikleri, özel brief&apos;ler ve ek görünürlük fırsatları için değerlendirilebilir.
                 </p>
 
-                <div className="space-y-4 border-t border-[#E5E5E5] pt-6 mb-10">
+                <div className="space-y-4 border-t border-white/20 pt-6 mb-10">
                   {[
-                    "Standart komisyonun üzerinde özel oranlar",
-                    "7 güne varan uzun takip süresi (Cookie Window)",
-                    "Özel marka kampanyalarına erişim"
+                    "Kampanya brief'leri",
+                    "Marka bazlı fırsatlar",
+                    "İçerik performansına göre değerlendirme"
                   ].map((feat, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <Tag className="w-4 h-4 text-[#111111] mt-0.5 flex-shrink-0" />
-                      <span className="text-xs text-[#555555] font-medium leading-relaxed">{feat}</span>
+                      <Tag className="w-4 h-4 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-xs text-white/80 font-medium leading-relaxed">{feat}</span>
                     </div>
                   ))}
                 </div>
@@ -279,8 +292,8 @@ export default function AffiliateProgramsClientPage() {
           </div>
           <div className="mt-14 flex justify-center">
             <Link
-              href="/talent"
-              className="group inline-flex items-center justify-center rounded-full px-8 py-4 bg-white text-[#FE9417] hover:bg-white hover:text-[#111111] transition-all hover:scale-105 shadow-xl font-bold"
+              href="/contact"
+              className="group inline-flex items-center justify-center rounded-full px-8 py-4 bg-white text-[#111111] hover:bg-white/90 transition-all hover:scale-105 shadow-xl font-bold"
             >
               Başvuru Yap
             </Link>
@@ -288,7 +301,7 @@ export default function AffiliateProgramsClientPage() {
         </div>
       </section>
 
-      {/* ── SECTION 4: HOW TRENDFAM WORKS ── */}
+      {/* ── SECTION 4: HOW IT WORKS ── */}
       <section className="py-24 md:py-32 border-b border-white/[0.08] relative">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <motion.div {...fadeUp(0)} className="mb-16 md:mb-24">
@@ -297,12 +310,12 @@ export default function AffiliateProgramsClientPage() {
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance">
               Başvurudan <br />
-              <span className="bg-gradient-to-r from-[#FE9417] to-[#C8B2F8] bg-clip-text text-transparent">
+              <span className="text-[#FE9417]">
                 İlk Kazanca Doğru.
               </span>
             </h2>
             <p className="mt-6 max-w-2xl text-base md:text-lg text-[#666666] font-sans">
-              imediaff ile uçtan uca yönetilen şeffaf ve güvenilir bir süreç.
+              Süreci olabildiğince net ve takip edilebilir hale getiriyoruz. Başvurudan link kullanımına kadar her adımda program gerekliliklerine uygun ilerlemeniz için yönlendirme sağlıyoruz.
             </p>
           </motion.div>
 
@@ -311,27 +324,27 @@ export default function AffiliateProgramsClientPage() {
               {
                 step: "01",
                 title: "Başvuru",
-                desc: "Sistemimiz üzerinden profilinizi iletin. Uygunluk durumunuzu 1-5 iş günü içinde Trendyol kriterlerine göre değerlendirelim."
+                desc: "Form üzerinden bilgilerinizi ve sosyal medya hesaplarınızı iletin."
               },
               {
                 step: "02",
-                title: "Sözleşme",
-                desc: "Tüm şartların şeffafça belirlendiği 1 yıllık resmi sözleşmemizi imzalayın. Haklarınız ve komisyon yapınız güvence altına alınsın."
+                title: "Değerlendirme",
+                desc: "Profiliniz, içerik türünüz ve programa uygunluğunuz ekip tarafından incelenir."
               },
               {
                 step: "03",
-                title: "Aktivasyon",
-                desc: "Influencer paneliniz aktive edilir. Link oluşturma, koleksiyon düzenleme ve marka tekliflerini inceleme yetkisi kazanırsınız."
+                title: "Onay ve Yönlendirme",
+                desc: "Uygun bulunan içerik üreticilerine program kuralları ve link kullanımı hakkında bilgilendirme yapılır."
               },
               {
                 step: "04",
                 title: "Paylaşım",
-                desc: "Favori ürünlerinizi koleksiyonlarınıza ekleyin ve Instagram, TikTok, YouTube, X gibi mecralarda hedef kitlenizle paylaşın."
+                desc: "Size iletilen kampanya, ürün veya kategori yönlendirmelerine göre içeriklerinizi planlayıp paylaşabilirsiniz."
               },
               {
                 step: "05",
-                title: "Kazanç",
-                desc: "Gerçekleşen satışlardan komisyon kazanın. Aylık hakedişleriniz şeffaf bir şekilde hesaplanır ve doğrudan banka hesabınıza yatırılır."
+                title: "Kazanç Takibi",
+                desc: "Performans ve komisyon süreçleri program altyapısı üzerinden takip edilir."
               }
             ].map((s, index) => (
               <motion.div
@@ -354,7 +367,7 @@ export default function AffiliateProgramsClientPage() {
         </div>
       </section>
 
-      {/* ── SECTION 6: IMEDIAFF ADVANTAGE (EDITORIAL) ── */}
+      {/* ── SECTION 5: IMEDIAFF ADVANTAGE (EDITORIAL) ── */}
       <section className="py-24 md:py-32 bg-[#FAFAFA] border-y border-[#E5E5E5] relative overflow-hidden">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           
@@ -368,7 +381,7 @@ export default function AffiliateProgramsClientPage() {
               <span className="text-[#FE9417]">Tam Kapsamlı Affiliate Altyapısı.</span>
             </h2>
             <p className="mt-8 text-lg md:text-xl text-[#4B5563] font-sans leading-relaxed max-w-3xl">
-              Teknik destekten stratejiye, kampanya erişiminden sözleşme ve ödeme yönetimine kadar tüm süreci profesyonel bir yapıya taşıyoruz.
+              Affiliate pazarlama yalnızca link paylaşmaktan ibaret değildir. Doğru kampanya seçimi, içerik stratejisi, performans takibi ve düzenli operasyon yönetimiyle sürdürülebilir sonuçlar oluşturulur.
             </p>
           </motion.div>
 
@@ -379,7 +392,7 @@ export default function AffiliateProgramsClientPage() {
                 num: "01",
                 label: "/ AVANTAJ 01",
                 title: "Teknik & Operasyonel Destek",
-                desc: "Link kırılmaları, panel senkronizasyon hataları, sipariş uyuşmazlıkları ve raporlama problemlerinde süreci takip eder; platform ekipleriyle koordinasyon sağlayarak teknik konuların hızlı çözülmesine destek oluruz.",
+                desc: "Başvuru, link kullanımı, kampanya yönlendirmeleri ve süreç takibi gibi operasyonel konularda içerik üreticilerine düzenli destek sağlanır. Amaç, program kurallarına uygun ve sorunsuz bir ilerleyiş oluşturmaktır.",
                 img: "/affiliate-programs/tech-shield.jpg",
                 align: "left"
               },
@@ -387,7 +400,7 @@ export default function AffiliateProgramsClientPage() {
                 num: "02",
                 label: "/ AVANTAJ 02",
                 title: "Strateji & Veri Danışmanlığı",
-                desc: "Sadece link vermekle kalmayız. Panel analitiği, hedef kitle davranışı, link performansı, içerik formatları ve düzenli yönlendirmelerle kazanç potansiyelinizi artırmaya odaklanırız.",
+                desc: "İçerik üreticilerinin hangi ürün, kategori veya kampanya dönemlerinde daha verimli içerik üretebileceğini anlamasına yardımcı oluruz. Performans verileri ve kampanya dinamikleri doğrultusunda daha bilinçli içerik planlaması yapılabilir.",
                 img: "/affiliate-programs/consultancy.jpg",
                 align: "right"
               },
@@ -395,7 +408,7 @@ export default function AffiliateProgramsClientPage() {
                 num: "03",
                 label: "/ AVANTAJ 03",
                 title: "Marka & Kampanya Ağı",
-                desc: "Creator'ları tek bir kampanya veya platformla sınırlamayız. Sezonluk fırsatlar, özel marka iş birlikleri, kampanya görevleri ve kategori bazlı tekliflerle daha geniş bir gelir alanı oluştururuz.",
+                desc: "Farklı marka ve kampanya dönemleri, içerik üreticileri için yeni görünürlük ve gelir fırsatları yaratabilir. iMediaff Türkiye, içerik üreticilerinin uygun kampanyalarla daha doğru şekilde eşleşmesini destekler.",
                 img: "/affiliate-programs/brand-network.jpg",
                 align: "left"
               },
@@ -403,7 +416,7 @@ export default function AffiliateProgramsClientPage() {
                 num: "04",
                 label: "/ AVANTAJ 04",
                 title: "Sözleşme & Şeffaf Ödeme",
-                desc: "İş birlikleri resmi sözleşme, net ödeme takvimi, komisyon takibi ve yasal süreç yönetimiyle yürütülür. Böylece haklarınız, ödeme süreçleriniz ve emeğiniz daha güvenli bir yapıya alınır.",
+                desc: "Program süreçleri, ilgili sözleşme ve platform kuralları çerçevesinde yürütülür. Komisyon ve ödeme süreçleri, programın belirlediği kurallara göre takip edilir ve içerik üreticilerine şeffaf biçimde aktarılır.",
                 img: "/affiliate-programs/legal-payouts.jpg",
                 align: "right"
               }
@@ -443,28 +456,28 @@ export default function AffiliateProgramsClientPage() {
         </div>
       </section>
 
-      {/* ── SECTION 9: CTA ── */}
-      <section className="bg-gradient-to-br from-[#FE9417] to-[#C8B2F8] text-[#111111] py-24 md:py-36 relative overflow-hidden">
-        {/* Glow Orb */}
-        <div className="absolute top-1/2 left-1/2 w-[800px] h-[800px] bg-white/5 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      {/* ── SECTION 6: CTA ── */}
+      <section className="bg-[#FE9417] text-white py-24 md:py-36 relative overflow-hidden">
+        {/* Subtle glow */}
+        <div className="absolute top-1/2 left-1/2 w-[800px] h-[800px] bg-white/8 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
 
         <motion.div
           {...fadeUp(0)}
           className="mx-auto max-w-[1600px] px-6 md:px-10 text-center relative z-10"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#555555] font-bold mb-6">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60 font-bold mb-6">
             / Ekosisteme Katılın
           </p>
-          <h2 className="font-display text-[clamp(2.5rem,5.5vw,5.5rem)] font-bold tracking-[-0.03em] text-[#111111] mb-6 text-balance">
-            Kazancınızı <br /> Artırmaya Hazır Mısınız?
+          <h2 className="font-display text-[clamp(2.5rem,5.5vw,5.5rem)] font-bold tracking-[-0.03em] text-white mb-6 text-balance">
+            Affiliate Programına <br /> Katılmaya Hazır Mısınız?
           </h2>
-          <p className="text-lg text-[#555555] leading-relaxed max-w-2xl mx-auto mb-10 font-sans">
-            Affiliate ağımıza katılmak ve profesyonel destekle gelirinizi artırmak için imediaff'e hemen başvurun.
+          <p className="text-lg text-white/80 leading-relaxed max-w-2xl mx-auto mb-10 font-sans">
+            İçeriklerinizle performans odaklı gelir modeli oluşturmak ve kampanya fırsatlarından haberdar olmak için başvurunuzu iletin.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto sm:max-w-none">
             <Link
-              href="/talent"
-              className="inline-flex items-center justify-center rounded-full bg-white px-10 py-5 text-base font-bold text-[#111111] transition-all hover:scale-105 shadow-xl w-full sm:w-auto"
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-full bg-white px-10 py-5 text-base font-bold text-[#111111] transition-all hover:bg-white/90 hover:scale-105 shadow-xl w-full sm:w-auto"
             >
               Başvuru Yap
             </Link>

@@ -6,10 +6,10 @@ import Link from "next/link"
 import { motion, useScroll, useTransform } from "motion/react"
 
 const METRICS = [
-  { title: "Operasyon Deneyimi",  value: "7+",    desc: "Yıllık Sektör Deneyimi"      },
-  { title: "Kategori Uzmanlığı",  value: "10+",   desc: "Farklı Sektör Kategorisi"   },
-  { title: "Başarı Oranı",     value: "850+",    desc: "Başarıyla Tamamlanan Proje"    },
-  { title: "Aylık Aktif",        value: "150+",    desc: "Aktif Marka İş Birliği"           },
+  { title: "Operasyon Deneyimi",  value: "7+",    desc: "Yıllık Sektör Deneyimi",      detail: "2019'dan bu yana influencer ve affiliate pazarlamada aktif proje yürütüyoruz." },
+  { title: "Kategori Uzmanlığı",  value: "10+",   desc: "Farklı Sektör Kategorisi",   detail: "Modadan finansa, anne-bebek'ten elektroniğe kadar 10'dan fazla kategoride kampanya yönetiyoruz." },
+  { title: "Başarı Oranı",        value: "850+",  desc: "Başarıyla Tamamlanan Proje",    detail: "850'nin üzerinde kampanya tamamlandı — her biri ölçülmüş, raporlanmış, kapanmış." },
+  { title: "Aylık Aktif",         value: "150+",  desc: "Aktif Marka İş Birliği",           detail: "Trendyol, L'Oréal, Dove, Tefal ve daha fazlasıyla aynı anda aktif kampanyalar yürütüyoruz." },
 ]
 
 const ALL_BRANDS = [
@@ -68,7 +68,7 @@ export default function BrandsClientPage() {
               Creator Gücüyle Büyüyün.
             </h1>
             <p className="mt-8 max-w-2xl text-lg md:text-xl text-[#666666] leading-relaxed font-sans">
-              Trendyol resmi partnerliğiyle, markanızı doğru kitleyle buluşturuyor, performansa dayalı sonuçlar üzerinden büyüme sağlıyoruz.
+              Trendyol&apos;un resmi partner ajansı olarak 10.000&apos;den fazla içerik üreticisiyle markanızı doğru kitleye taşıyoruz. Kampanya başarısını değil, gerçekleşen satışı ölçüyoruz.
             </p>
           </motion.div>
         </div>
@@ -89,7 +89,8 @@ export default function BrandsClientPage() {
               >
                 <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#888888] mb-4">{metric.title}</p>
                 <h3 className="font-display text-5xl md:text-6xl font-bold tracking-[-0.02em] text-[#111111] mb-3">{metric.value}</h3>
-                <p className="text-sm md:text-base text-[#666666] max-w-[200px]">{metric.desc}</p>
+                <p className="text-sm md:text-base text-[#666666] font-semibold mb-2">{metric.desc}</p>
+                <p className="text-xs text-[#888888] leading-relaxed max-w-[220px]">{metric.detail}</p>
               </motion.div>
             ))}
           </div>
@@ -108,7 +109,7 @@ export default function BrandsClientPage() {
           >
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A] mb-5">/ Marka Avantajları</p>
             <h2 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold tracking-[-0.03em] leading-[0.95] text-[#111111] text-balance">
-              Neden imediaff<br />İle Çalışmalısınız?
+              Rakamlarla Çalışıyoruz,<br />Vaatlerle Değil.
             </h2>
           </motion.div>
 
@@ -117,17 +118,17 @@ export default function BrandsClientPage() {
               {
                 num: "01",
                 title: "Strateji ve Eşleştirme",
-                desc: "Markanızın hedeflerine özel kampanya kurgularız. Hedef kitlenize en uygun doğrulanmış içerik üreticilerini seçerek organik ve etkili bir bağ kurarız.",
+                desc: "Markanızın hedef kitlesini ve kategorisini analiz ederek kampanyaya en uygun içerik üreticilerini belirliyoruz. Eşleştirme öneriye değil, geçmiş performans verisine dayanıyor.",
               },
               {
                 num: "02",
                 title: "Performans ve Affiliate",
-                desc: "Sadece gerçekleşen satışlar üzerinden komisyon ödeyebileceğiniz performans odaklı modeller geliştirir, ROI takibini anlık yaparız.",
+                desc: "Komisyon yalnızca gerçekleşen satış üzerinden işliyor — gösterim ya da tıklama üzerinden değil. Bu model, markanın bütçesinin doğrudan dönüşüme bağlanması anlamına geliyor.",
               },
               {
                 num: "03",
                 title: "Tam Kapsamlı Operasyon",
-                desc: "İçerik üretimi, prodüksiyon, raporlama, ödeme takibi, KVKK ve sözleşme süreçleri dahil tüm operasyonel yükü üstleniyoruz.",
+                desc: "İçerik briefi, prodüksiyon takibi, creator ödemeleri, KVKK uyumu ve raporlama süreçlerinin tamamı bizde yürüyor. Markanın operasyonel yük taşımasına gerek kalmıyor.",
               },
             ].map((card, i) => (
               <motion.div
@@ -201,7 +202,7 @@ export default function BrandsClientPage() {
                   Brand Offers ile Satışa Dönüşen İş Birlikleri
                 </h2>
                 <p className="text-lg text-[#555555] leading-relaxed font-sans mb-12">
-                  Ürünlerinizi creator panelinde görünür hale getirin; özel komisyon kurgularıyla satışa dönüşen iş birlikleri oluşturun.
+                  Ürünleriniz, 10.000&apos;den fazla içerik üreticisinin aktif olarak kullandığı panelde görünür hale geliyor. Her teklif, ürün bazlı komisyon modeliyle satışa bağlanıyor.
                 </p>
                 
                 <div className="flex flex-col items-start gap-4">
@@ -223,17 +224,17 @@ export default function BrandsClientPage() {
                   {
                     num: "01",
                     title: "Özel Komisyon",
-                    desc: "Ürün bazlı özel komisyon oranlarıyla creator’ların markanızı önceliklendirmesini sağlayın."
+                    desc: "Ürün bazında komisyon oranı belirlendiğinde creator'lar markanızı aktif olarak öne çıkarıyor. Yüksek komisyon, öncelikli görünürlük anlamına geliyor."
                   },
                   {
                     num: "02",
                     title: "Geniş Takip Penceresi",
-                    desc: "Organik paylaşımlardan gelen etkileşimleri daha uzun süre satış fırsatına dönüştürün."
+                    desc: "Bir içerik yayınlandıktan sonra gelen trafik, uzatılmış takip penceresi sayesinde satışa dönüşmeye devam ediyor. Organik yayılım boşa gitmiyor."
                   },
                   {
                     num: "03",
                     title: "Creator Görünürlüğü",
-                    desc: "Markanız, içerik üreticilerinin panelinde keşfedilebilir hale gelir."
+                    desc: "Markanız creator panelinde sürekli listeleniyor; yeni kampanyalar açılmadan bile içerik üreticileri tarafından keşfedilebilir durumda kalıyor."
                   }
                 ].map((card, i) => (
                   <motion.div
@@ -273,17 +274,17 @@ export default function BrandsClientPage() {
                   {
                     step: "01",
                     title: "Teklifi Kurgulayın",
-                    desc: "Ürün, hedef kitle ve komisyon oranı netleşir.",
+                    desc: "Hangi ürünün kampanyaya alınacağı, hedef kitle profili ve komisyon oranı netleştirilir. Bu bilgiler sisteme girildiğinde teklif yayına hazır hale gelir.",
                   },
                   {
                     step: "02",
-                    title: "Creator’lar Keşfetsin",
-                    desc: "Uygun içerik üreticileri kampanyayı panelden görüntüler.",
+                    title: "Creator'lar Keşfetsin",
+                    desc: "Teklif panelde yayınlandığında, kategorinizle eşleşen içerik üreticileri kampanyayı görür ve başvurur. Eşleşme otomatik filtrelemeyle çalışır.",
                   },
                   {
                     step: "03",
                     title: "Satışları Takip Edin",
-                    desc: "Tıklama, dönüşüm ve satış performansı düzenli takip edilir.",
+                    desc: "Tıklama, dönüşüm ve satış verileri anlık olarak raporlanır. Hangi creator'ın ne kadar sattığı, kampanya boyunca izlenebilir durumda olur.",
                   },
                 ].map((s, i) => (
                   <div key={s.step} className="relative flex flex-col group">
@@ -320,7 +321,7 @@ export default function BrandsClientPage() {
               Her Sektöre Uygun<br />Performans Çözümleri.
             </h2>
             <p className="text-lg text-[#555555] leading-relaxed font-sans max-w-2xl">
-              Modadan teknolojiye, kozmetikten ev yaşamına kadar tüm sektörlerde, markanızı doğru hedef kitle ile buluşturacak geniş bir içerik üreticisi ağına sahibiz.
+              10&apos;dan fazla kategoride aktif kampanya yürütüyoruz; bu da markanızın hangi segmentte olursa olsun, aynı kategoride deneyim görmüş creator&apos;larla çalışması demek.
             </p>
           </motion.div>
 
@@ -361,13 +362,13 @@ export default function BrandsClientPage() {
           className="mx-auto max-w-[1600px] px-6 md:px-10 text-center relative z-10"
         >
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/80 font-bold mb-6">
-            / Markanızı Büyütün
+            / Kampanyanızı Başlatın
           </p>
           <h2 className="font-display text-[clamp(2.5rem,5.5vw,5.5rem)] font-bold tracking-[-0.03em] text-white mb-6 text-balance">
-            iMediaff Creator & Affiliate <br /> Ekosistemine Katılın.
+            Markanız İçin Kampanya<br />Kurgulayalım.
           </h2>
           <p className="text-lg text-white/90 leading-relaxed max-w-2xl mx-auto mb-10 font-sans">
-            imediaff ile çalışarak satışlarınızı artırın, içerik üreticisi entegrasyonuyla markanızın dijital görünürlüğünü güçlendirin.
+            Hedef kitlenizi, ürününüzü ve beklentinizi paylaşın — size özel kampanya modelini ve creator havuzunu birlikte belirleyelim.
           </p>
           <Link
             href="/contact?type=brand"

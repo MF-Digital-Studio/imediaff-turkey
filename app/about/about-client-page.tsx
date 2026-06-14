@@ -19,24 +19,24 @@ const PRESENCE = [
   {
     region: "01",
     city: "İstanbul Merkez",
-    note: "Operasyon, marka iletişimi ve creator süreçleri İstanbul merkezli ekip tarafından yönetilir.",
+    note: "Kadıköy ve Bilişim Vadisi ofislerimizden Türkiye genelinde ve global pazarlarda faaliyet gösteriyoruz.",
   },
   {
     region: "02",
     city: "Creator Ağı",
-    note: "Farklı kategorilerde içerik üreten geniş bir creator ağıyla markalar için doğru eşleşmeler kurarız.",
+    note: "Nano'dan makro'ya 10.000'den fazla içerik üreticisi — her kategori, her segment, kampanyaya hazır.",
   },
   {
     region: "03",
     city: "Kreatif & Operasyon",
-    note: "Kampanya, prodüksiyon, raporlama ve süreç yönetimini tek ekip altında toplarız.",
+    note: "Strateji, içerik üretimi ve kampanya yönetimi aynı ekipten çıkar. Koordinasyon kaybı yok, gecikme yok.",
   },
 ]
 
 const METRICS = [
-  { value: "10.000+", label: "İçerik Üreticisi" },
-  { value: "150+", label: "Marka İş Birliği" },
-  { value: "360°", label: "Hizmet Yaklaşımı" },
+  { value: "10.000+", label: "Aktif Creator", sublabel: "Her kategoriden, kampanyaya hazır içerik üreticisi." },
+  { value: "150+", label: "Marka İş Birliği", sublabel: "Türkiye'nin önde gelen markalarıyla süregelen ortaklıklar." },
+  { value: "360°", label: "Hizmet Kapsamı", sublabel: "Strateji, prodüksiyon, affiliate yönetimi ve raporlama — hepsi içeride." },
 ]
 
 const PARTNERS = [
@@ -51,25 +51,25 @@ const CAPABILITIES = [
     index: "01",
     title: "Creator Stratejisi",
     description:
-      "Markaları doğru içerik üreticileriyle eşleştirir; hedef kitle, kategori ve içerik formatına göre strateji oluştururuz.",
+      "Hangi içerik üreticisi, hangi marka için, hangi zamanda? Bu soruyu veriye dayanarak yanıtlıyoruz — sezgiye değil. Kategori, takipçi kalitesi ve içerik geçmişi filtrelenip öneri yapılıyor.",
   },
   {
     index: "02",
     title: "Marka & Kampanya Yönetimi",
     description:
-      "Brief’ten raporlamaya kadar kampanya sürecini net hedefler ve ölçülebilir çıktılarla yönetiriz.",
+      "Brief'ten yayına kadar tüm süreci biz yönetiyoruz. Onaylar, içerik teslimi, revizyon takibi — marka sadece sonucu görür.",
   },
   {
     index: "03",
     title: "Prodüksiyon & İçerik",
     description:
-      "Platformlara uygun, kreatif ve performans odaklı içerik üretimleri geliştiririz.",
+      "İçerik kalitesi kampanyanın kalitesidir. Fikir geliştirme, prodüksiyon ve teslimat tek ekipten çıkar — dış kaynak yok, sürtünme yok.",
   },
   {
     index: "04",
     title: "Stratejik Danışmanlık",
     description:
-      "Affiliate, marka iş birlikleri, kategori büyümesi ve operasyon süreçlerinde uygulanabilir yol haritaları sunarız.",
+      "Pazar konumlandırmasından affiliate program mimarisine kadar uzun vadeli büyüme için strateji geliştiriyoruz. Tek kampanya değil, sürdürülebilir sistem.",
   },
 ]
 
@@ -78,37 +78,37 @@ const CORE_SERVICES = [
     PrimaryIcon: TrendingUp,
     AccentIcon: Coins,
     title: "Finansal & Stratejik Danışmanlık",
-    description: "Kampanya bütçeleri, komisyon modelleri ve büyüme hedefleri için uygulanabilir yol haritaları oluştururuz.",
+    description: "Creator ödemeleri, vergi süreçleri ve iş birliği sözleşmelerinde yasal ve mali destek. Hem marka hem yaratıcı tarafı için.",
   },
   {
     PrimaryIcon: Scale,
     AccentIcon: Lock,
     title: "Hukuki & Hak Yönetimi",
-    description: "Sözleşme yapısı, içerik kullanım hakları, marka güvenliği ve KVKK süreçlerinde destek sunarız.",
+    description: "İçerik hakları, gizlilik sözleşmeleri ve KVKK uyumu — her iş birliği hukuki zeminde kurulur, sonradan sorun çıkmaz.",
   },
   {
     PrimaryIcon: Target,
     AccentIcon: Camera,
     title: "Reklam & Pazarlama Prodüksiyonu",
-    description: "Kampanya fikrinden reklam kurgusuna kadar hedef kitleye uygun pazarlama içerikleri geliştiririz.",
+    description: "Sosyal medya içeriğinden reklam filmine, ürün fotoğrafından UGC'ye kadar prodüksiyonu biz üstleniyoruz.",
   },
   {
     PrimaryIcon: Film,
     AccentIcon: Zap,
     title: "Kreatif Prodüksiyon",
-    description: "Sosyal platformlara uygun, yüksek kaliteli görsel hikâye anlatımı ve içerik asset’leri üretiriz.",
+    description: "Markanın sesini içeriğe dönüştürüyoruz. Konsept, senaryo, çekim ve kurgu tek ekipte — versiyon karmaşası yok.",
   },
   {
     PrimaryIcon: Users,
     AccentIcon: Star,
     title: "Talent Management",
-    description: "İçerik üreticileri için marka iş birlikleri, affiliate fırsatları ve performans gelişimi süreçlerini yönetiriz.",
+    description: "İçerik üreticilerinin kariyer yönetimi, marka iş birliği süreçleri ve gelir modellerini birlikte planlıyoruz.",
   },
   {
     PrimaryIcon: Package,
     AccentIcon: Flag,
     title: "Marka & Ürün Geliştirme",
-    description: "Markaların kategori, hedef kitle, ürün konumlandırması ve kampanya stratejilerini güçlendiririz.",
+    description: "Creator ekonomisiyle büyümek isteyen markalar için ürün konumlandırma ve pazar geliştirme danışmanlığı.",
   },
 ]
 
@@ -116,27 +116,27 @@ const HOW_WE_WORK = [
   {
     step: "01",
     title: "Onboarding & İnceleme",
-    desc: "Marka veya içerik üreticisi profili 1–5 iş günü içinde incelenir. Uygunluk, hedefler ve iş birliği kriterleri değerlendirilir.",
+    desc: "Marka hedefi, pazar konumu ve hedef kitle analizi ile başlıyoruz. Doğru soruları sormadan doğru öneri yapılmaz.",
   },
   {
     step: "02",
-    title: "Sözleşme & Anlaşma",
-    desc: "Partnerlik şartları, komisyon yapısı, ödeme takvimi ve çalışma kuralları net şekilde tanımlanır.",
+    title: "Eşleşme & Anlaşma",
+    desc: "Kategoriye, etkileşim kalitesine ve içerik geçmişine göre filtreliyoruz. Önerimiz geldiğinde gerekçesi de geliyor — sürpriz yok.",
   },
   {
     step: "03",
     title: "Program Aktivasyonu",
-    desc: "Affiliate linkleri, panel erişimi, kampanya kanalları ve operasyonel kurulum tamamlanır.",
+    desc: "Kampanya kurulur, içerikler planlanır, takvim netleşir. Her adım müşteriyle paylaşılır, onaysız ilerlenmez.",
   },
   {
     step: "04",
     title: "Aktif Yönetim",
-    desc: "Performans takibi, kampanya güncellemeleri, bonus görevleri ve birebir yönlendirmelerle süreç düzenli olarak yönetilir.",
+    desc: "Yayın sürecinde içerik takibi, onay süreçleri ve anlık sorun çözümü bizden. Müşteri takip etmek zorunda değil.",
   },
   {
     step: "05",
     title: "Raporlama & Ödeme",
-    desc: "Aylık raporlar net kırılımlarla paylaşılır. Ödeme süreçleri belirlenen takvim ve resmi süreçlere göre yürütülür.",
+    desc: "Kampanya kapandığında her metrik raporlanır — erişim, etkileşim, dönüşüm. Ödemeler zamanında ve sözleşmeye göre, eksiksiz.",
   },
 ]
 
@@ -169,10 +169,7 @@ export default function AboutClientPage() {
             Etkiyi Ölçülebilir Kılıyoruz.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#888888] md:text-xl">
-            imediaff; markalar, içerik üreticileri ve dijital ticaret platformları arasında güçlü iş birlikleri kuran yeni nesil bir influencer ve affiliate marketing ajansıdır.
-          </p>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#888888] md:text-lg">
-            Strateji, prodüksiyon, talent management, affiliate operasyonları, hukuki süreçler ve performans takibini tek bir yapıda birleştirerek iş birliklerini daha profesyonel ve sürdürülebilir hale getiriyoruz.
+            imediaff, 2019'da İstanbul'da kuruldu. Bugün Trendyol'un resmi partner ajansı olarak 10.000'den fazla içerik üreticisini markalarla buluşturuyor — influencer eşleştirmeden affiliate yönetimine, kampanya prodüksiyonundan mali danışmanlığa kadar her adım tek çatı altında.
           </p>
         </motion.div>
       </section>
@@ -221,13 +218,13 @@ export default function AboutClientPage() {
             transition={{ duration: 0.7 }}
           >
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A]">
-              / Etki
+              / Ekosistem
             </p>
             <h2 className="mt-6 font-display text-[clamp(2.5rem,7vw,6.5rem)] font-bold leading-[0.88] tracking-[-0.045em] text-balance text-[#111111]">
               Güçlü Bir<br />Ekosistem.
             </h2>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#888888] md:text-lg">
-              Markalar ve içerik üreticileri için görünürlük, güven ve performansı aynı operasyon yapısında bir araya getiriyoruz.
+              Tek bir hizmetle değil, birbirine bağlı bir sistemle çalışıyoruz. Markalar, içerik üreticileri ve platformlar — üçü aynı ekosistemin parçası, üçü aynı ekip tarafından yönetiliyor.
             </p>
           </motion.div>
 
@@ -286,7 +283,7 @@ export default function AboutClientPage() {
               / Sistem
             </p>
             <p className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight text-white md:text-5xl lg:text-6xl drop-shadow-2xl">
-              Görünürlük, güven ve ölçülebilir etki için tasarlandı.
+              Her kampanya bir izlenim bırakır. Biz sonucu ölçeriz.
             </p>
           </div>
         </div>
@@ -302,7 +299,7 @@ export default function AboutClientPage() {
             transition={{ duration: 0.7 }}
           >
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A]">
-              / Temel Yetkinlikler
+              / Ne yapıyoruz
             </p>
             <h2 className="mt-5 font-display text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance text-[#111111]">
               Dijital Etkinin<br />Dört Temeli.
@@ -346,7 +343,7 @@ export default function AboutClientPage() {
             className="mb-14 md:mb-20"
           >
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/80">
-              / Nasıl Çalışırız
+              / Nasıl çalışıyoruz
             </p>
             <h2 className="mt-5 font-display text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance text-white">
               Şeffaf ve Performans{"\u00A0"}<br />Odaklı Model.
@@ -390,7 +387,7 @@ export default function AboutClientPage() {
             className="mb-14 md:mb-20"
           >
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A]">
-              / Uzmanlık Alanları
+              / Uzmanlık alanlarımız
             </p>
             <h2 className="mt-5 font-display text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance text-[#111111]">
               Uçtan Uca <br className="hidden md:block" /> Dijital Yetkinlik.
@@ -455,14 +452,14 @@ export default function AboutClientPage() {
           >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/80">
-                / Stratejik İş Birlikleri
+                / Partnerlerimiz
               </p>
               <h2 className="mt-5 font-display text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-white">
                 Sektör Liderleriyle<br />Güçlü İş Birlikleri.
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-white/90 md:text-base">
-              E-ticaret, teknoloji, yaşam ve perakende kategorilerinde güçlü marka ve platform deneyimiyle çalışıyoruz.
+              Amazon, Trendyol, Çiçeksepeti ve Hepsiburada ile resmi partner olarak çalışıyoruz. Tercih tesadüf değil; ölçek, güven ve tutarlı sonuçların birikimi.
             </p>
           </motion.div>
 
@@ -507,10 +504,10 @@ export default function AboutClientPage() {
               Pazar Odaklı Büyüme Stratejisi.
             </h2>
             <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#888888] md:text-lg">
-              Markalar için kategori, hedef kitle, creator profili ve kampanya modelini birlikte kurgulayarak daha net ve uygulanabilir bir büyüme planı oluştururuz.
+              Türkiye e-ticaret pazarının dinamiklerini yakından takip ediyoruz. Hangi platformda, hangi içerik formatının, hangi hedef kitlede işe yaradığını veriye dayanarak biliyoruz — ve bu bilgiyi kampanyalarınıza yansıtıyoruz.
             </p>
             <div className="mt-8 grid grid-cols-1 gap-px border border-[#E5E5E5] bg-[#E5E5E5] sm:grid-cols-3 rounded-lg overflow-hidden">
-              {["Creator Eşleşmesi", "Kampanya Modeli", "Performans Takibi"].map((item) => (
+              {["Lokal Uzmanlık", "Veri Odaklı Karar", "Ölçeklenebilir Sistem"].map((item) => (
                 <div key={item} className="bg-white px-4 py-5 text-center">
                   <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FB430A]">
                     {item}
@@ -532,26 +529,26 @@ export default function AboutClientPage() {
           className="mx-auto max-w-[1600px] px-6 md:px-10 text-center md:text-left"
         >
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/80 font-bold">
-            / Hemen Başlayın
+            / Birlikte büyüyelim
           </p>
           <h2 className="mt-6 font-display text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] tracking-[-0.045em] text-balance text-white">
             Etkinizi Büyütün.
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl font-medium mx-auto md:mx-0">
-            Markanız veya içerik üretici profiliniz için doğru modeli birlikte netleştirelim.
+            Kampanya mı planlıyorsunuz? Hedef kitlenize ulaşacak doğru içerik üreticilerini ve stratejiyi birlikte belirleyelim.
           </p>
           <div className="mt-12 flex flex-wrap items-center justify-center md:justify-start gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 bg-white px-10 py-5 text-base font-bold text-[#FB430A] transition-transform hover:scale-105 rounded-full"
             >
-              Teklif Al
+              Kampanya Başlat
             </Link>
             <Link
               href="/talent"
               className="inline-flex items-center gap-2 border-2 border-white px-10 py-5 text-base font-bold text-white transition-all hover:bg-white hover:text-[#FB430A] rounded-full"
             >
-              Başvuru Yap
+              Portföyünü Gönder
             </Link>
           </div>
         </motion.div>

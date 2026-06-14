@@ -7,67 +7,67 @@ import { motion } from "motion/react"
 const DETAILED_SERVICES = [
   {
     title: "Affiliate Marketing Yönetimi",
-    description: "TrendFam affiliate programı için uçtan uca yönetim: içerik üreticisi onboarding’i, link oluşturma, komisyon takibi ve ödeme süreçleri. Trendyol’un önde gelen yetkili partner ajanslarından biri olarak süreci profesyonel bir yapıyla yönetiyoruz.",
+    description: "Türkiye'nin en büyük affiliate ekosistemi olan TrendFam'ın resmi yöneticisi olarak program kurulumundan aktif koordinasyona kadar her süreci biz yürütüyoruz. 10.000'den fazla aktif içerik üreticisiyle kanalın gerçek kapasitesini kullanıyorsunuz.",
     image: "/services/service-01.jpg",
-    features: ["TrendFam Partneri", "Komisyon Takibi", "Ödeme Süreci"],
+    features: ["Program Kurulumu", "TrendFam Erişimi", "Aktif Koordinasyon"],
   },
   {
     title: "Influencer & Marka İş Birlikleri",
-    description: "Markalar ile doğrulanmış içerik üreticileri arasında stratejik eşleşmeler kurarız. Her iş birliği; net KPI’lar, şeffaf raporlama ve tarafların haklarını koruyan yapılandırılmış sözleşme süreçleriyle yürütülür.",
+    description: "Bir kez çalışıp geçen değil, uzun vadeli performans üreten iş birliği yapıları kuruyoruz. Eşleştirme kitleye ve bütçeye göre yapılandırılır; taahhüt en az 6 ay, minimum 10 influencer.",
     image: "/services/service-02.jpg",
-    features: ["5.000+ İçerik Üreticisi", "Sözleşmeli İş Birlikleri", "Performans Bazlı"],
+    features: ["6 Aylık Yazılı Taahhüt", "10+ Influencer", "Performansa Dayalı"],
   },
   {
     title: "Creator Danışmanlığı & Büyüme",
-    description: "İçerik üreticilerine link stratejisi, içerik optimizasyonu, hedef kitle analizi ve kazanç maksimizasyonu konularında birebir destek sunarız. Düzenli webinarlar ve aktif kampanya kanallarıyla creator’ların güncel fırsatlara erişmesini sağlarız.",
+    description: "İçerik üreticileri için kariyer planlaması yapıyor, marka müzakerelerini yürütüyor ve gelir modellerini optimize ediyoruz. Danışmanlığı sektörün dışından değil, içinden veriyoruz.",
     image: "/services/service-06.jpg",
-    features: ["Birebir Danışmanlık", "Webinarlar", "WhatsApp Kanalı"],
+    features: ["Kariyer Planlaması", "Müzakere Yönetimi", "Gelir Optimizasyonu"],
   },
   {
     title: "Kampanya Prodüksiyonu & İçerik",
-    description: "Sosyal platformlarda performans gösterecek yüksek kaliteli içerik ve reklam prodüksiyonları geliştiririz. Konseptten teslimata kadar her içerik, kampanya hedeflerine ve platform formatlarına uygun şekilde hazırlanır.",
+    description: "Brief'ten teslimat onayına kadar tüm prodüksiyon sürecini biz yönetiyoruz. Konsept, çekim, kurgu — platforma göre optimize edilmiş, performans verisiyle desteklenmiş.",
     image: "/services/service-03.jpg",
-    features: ["Set Prodüksiyonu", "Sosyal Formatlar", "Kreatif Uyarlama"],
+    features: ["Brief'ten Teslimata", "Kreatif Strateji", "Platform Optimizasyonu"],
   },
   {
     title: "Pazar Stratejisi & Kategori Büyümesi",
-    description: "Markaların doğru kategori, hedef kitle, creator profili ve kampanya modeliyle daha güçlü konumlanmasına yardımcı oluruz. Yerel tüketici davranışları, platform dinamikleri ve creator ağı üzerinden uygulanabilir büyüme stratejileri geliştiririz.",
+    description: "Platform dinamiklerini, affiliate ağlarını ve influencer etkisini birlikte okuyan bir büyüme modeli kuruyoruz. Rakibinizin tepki verdiği yere değil, pazarın gideceği yere konumlanıyorsunuz.",
     image: "/services/service-04.jpg",
-    features: ["Kategori Stratejisi", "Hedef Kitle Analizi", "Kampanya Modeli"],
+    features: ["Pazar Analizi", "Kategori Konumlandırma", "Büyüme Modeli"],
   },
   {
     title: "Hukuki & Finansal Danışmanlık",
-    description: "Sözleşme yapısı, vergi uyumu, KVKK süreçleri ve ödeme yönetimi konularında destek sunarız. Komisyon bazlı modelle çalışır; ön ödeme ve gizli maliyet içermeyen şeffaf bir yapı kurarız.",
+    description: "Sözleşme yapısı, vergi yükümlülükleri ve ödeme modeli — bunları siz araştırmak zorunda değilsiniz. Creator ve marka için ayrı ayrı yapılandırıyoruz, riskleri önceden kapatıyoruz.",
     image: "/services/service-05.jpg",
-    features: ["Sözleşme Yapısı", "Vergi Uyumu", "KVKK"],
+    features: ["Sözleşme Yapısı", "Vergi Planlaması", "Ödeme Modeli"],
   },
 ]
 
 const PROCESS = [
   {
     step: "01",
-    title: "Onboarding & Uygunluk İncelemesi",
-    description: "Profil ve başvuru bilgileri 1–5 iş günü içinde incelenir. Uygunluk, program kriterleri ve kampanya ihtiyaçları doğrultusunda değerlendirilir.",
+    title: "Onboarding & Uyarlık İncelemesi",
+    description: "Marka veya creator profilinizi alıyoruz; hedef, bütçe ve kapasite uyumunu ilk toplantıda netleştiriyoruz. Başlamadan önce neyin işe yarayacağını biliyoruz.",
   },
   {
     step: "02",
-    title: "Sözleşme & Anlaşma",
-    description: "1 yıllık partnerlik sözleşmesi imzalanır. Komisyon oranları, ödeme takvimi ve uyum kuralları taraflar için net şekilde tanımlanır.",
+    title: "Eşleşme & Anlaşma",
+    description: "Veriye dayalı eşleştirme profili çıkarıyor, tarafları bir araya getiriyor ve sözleşme yapısını kuruyoruz. Ağ büyüklüğü değil, uyum kalitesi belirleyicidir.",
   },
   {
     step: "03",
     title: "Program Aktivasyonu",
-    description: "Affiliate linkleri aktive edilir, Influencer Center erişimi sağlanır ve içerik üreticisi kampanya kanalına dahil edilir.",
+    description: "Teknik entegrasyon, içerik brief'leri ve zaman planı belirleniyor; tüm taraflar aynı anda başlıyor. İlk gün kayıp yaşanmadan yayına geçiyorsunuz.",
   },
   {
     step: "04",
     title: "Aktif Yönetim & Optimizasyon",
-    description: "Performans düzenli takip edilir; bonus görevleri, kampanya güncellemeleri, kanal duyuruları ve birebir yönlendirmelerle süreç optimize edilir.",
+    description: "Kampanya süresince performansı izliyor, düşük verimli alanları tespit ediyor ve gerçek zamanlı düzeltmeler yapıyoruz. Program kendi kendine çalışmaz — biz çalıştırıyoruz.",
   },
   {
     step: "05",
     title: "Raporlama & Ödeme",
-    description: "Aylık komisyon raporları şeffaf kırılımlarla paylaşılır. Ödemeler belirlenen döngüye göre IBAN veya uygun hesap transferiyle yapılır. Ön ödeme yoktur; komisyon bazlı model uygulanır.",
+    description: "Dönem sonunda şeffaf performans raporu ve zamanında ödeme. Hangi kanal ne üretiyor, rakamlar bozulmadan karşınızda.",
   },
 ]
 
@@ -89,7 +89,7 @@ export default function ServicesClientPage() {
             Sadece Büyüme Değil, Dönüşüm.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 md:text-xl font-sans">
-            Affiliate program yönetiminden kreatif prodüksiyona ve hukuki danışmanlığa kadar; markalar ve içerik üreticileri için uçtan uca çözümler sunuyoruz.
+            Affiliate program kurulumundan influencer kampanyalarına, içerik prodüksiyonundan sözleşme ve vergi yapılandırmasına — markaların ve içerik üreticilerinin işini büyüten her adımda varız.
           </p>
         </motion.div>
       </section>
@@ -105,10 +105,10 @@ export default function ServicesClientPage() {
             className="mb-16 md:mb-32 text-center md:text-left"
           >
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A] font-bold">
-              / ENTEGRE YETKİNLİKLER
+              / YETKİNLİKLER
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance text-[#111111]">
-              Uçtan Uca Kurumsal Çözümler.
+              Her Hizmet, Ölçülebilir Bir Çıktı İçin.
             </h2>
           </motion.div>
 
@@ -202,7 +202,7 @@ export default function ServicesClientPage() {
           >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A]">
-                / NET SÜREÇ
+                / NASIL ÇALIŞIYORUZ
               </p>
               <h2 className="mt-5 font-display text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance text-[#111111]">
                 Operasyonel <br /> Mükemmellik.
@@ -251,19 +251,19 @@ export default function ServicesClientPage() {
           className="mx-auto max-w-[1600px] px-6 md:px-10 text-center relative z-10"
         >
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/80 font-bold mb-6">
-            / ETKİNİZİ BÜYÜTÜN
+            / BAŞLAYALIM
           </p>
           <h2 className="font-display text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] tracking-[-0.04em] text-balance mb-6 text-white">
             Ölçülebilir Momentum Kurun.
           </h2>
           <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-medium">
-            Hedeflerinize uygun hizmet modelini birlikte netleştirelim.
+            Markalar için doğru içerik üreticisi ağı, içerik üreticileri için gerçek iş birliği fırsatları. 150'den fazla marka ve 10.000'den fazla creator ile kurduğumuz sistemin içine girin.
           </p>
           <Link
             href="/contact"
             className="inline-flex items-center justify-center rounded-full bg-white px-12 py-6 text-lg font-bold text-[#FB430A] transition-transform hover:scale-105 shadow-xl"
           >
-            Teklif Al
+            Görüşme Talep Edin
           </Link>
         </motion.div>
       </section>

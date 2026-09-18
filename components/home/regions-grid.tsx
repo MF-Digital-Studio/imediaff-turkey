@@ -30,7 +30,7 @@ export default function RegionsGrid() {
           </p>
           {/* UPDATED: Operasyonlar H2 */}
           <h2 className="font-sans text-[clamp(2.5rem,6vw,5rem)] font-bold text-[#111111] leading-[0.92] tracking-[-0.03em]">
-            Türkiye pazarını{" "}
+            Türkiye&apos;den Globale Uzanan{" "}
             <span
               style={{
                 backgroundImage: "linear-gradient(135deg, #FB430A 0%, #FF6B00 100%)",
@@ -39,7 +39,7 @@ export default function RegionsGrid() {
                 backgroundClip: "text",
               }}
             >
-              içeriden yönetiyoruz.
+              Tecrübeyle Çalışıyoruz
             </span>
           </h2>
         </motion.div>
@@ -76,7 +76,7 @@ export default function RegionsGrid() {
               
               {/* UPDATED: Operasyonlar Türkiye kartı açıklaması */}
               <p className="text-base md:text-lg text-[#666666] leading-relaxed font-medium mb-10">
-                imediaff, 2019&apos;da İstanbul&apos;da kuruldu — hem Trendyol&apos;un resmi partner ajansı hem de TrendFam affiliate programının yöneticisi olarak Türkiye e-ticaret ekosisteminin içinde büyüdü. Markalar için Türkiye&apos;nin influencer ortamını okuyabilmek bir avantaj değil, zorunluluktur; biz bunu başından beri yaptık.
+                iMediaff 2019 yılından beri süre gelen çalışmalarıyla İstanbul&apos;da kuruldu. Trendyol Influencer çalışmalarının Türkiye ve Globalde büyük partnerlerinden birisi olarak marka ve creator havuzunu büyütmeye hız kesmeden devam etmektedir.
               </p>
 
               {/* CTA */}

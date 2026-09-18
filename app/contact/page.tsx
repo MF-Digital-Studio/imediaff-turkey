@@ -2,7 +2,7 @@ import { Suspense } from "react"
 import ContactClientPage from "./contact-client-page"
 
 export const metadata = {
-  title: "İletişim | Teklif & Başvuru | imediaff Türkiye",
+  title: "İletişim | Teklif & Başvuru | iMediaff Türkiye",
   description:
     "Marka kampanya teklifi almak veya içerik üreticisi olarak ekosisteme katılmak için bizimle iletişime geçin.",
 }

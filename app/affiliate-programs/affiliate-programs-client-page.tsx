@@ -1,24 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { motion } from "motion/react"
 import {
-  Target,
-  Zap,
-  ShieldCheck,
   Tag,
-  BarChart3,
   Globe,
-  ArrowRight,
   Sparkles,
   Link2,
   Trophy,
-  DollarSign,
-  Briefcase,
-  FileCheck2,
-  Award,
-  Users
+  Award
 } from "lucide-react"
 
 // ── Fade-in variant ──
@@ -26,8 +16,47 @@ const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-8% 0px" },
-  transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
 })
+
+const PARTNER_PROGRAMS = [
+  {
+    id: "trendyol",
+    badge: "Resmi Partner Ajans",
+    badgeBg: "bg-white text-[#FE9417]",
+    cardBg: "bg-[#FE9417]",
+    title: "Trendyol Influencer Affiliate Programı",
+    logoSrc: "/logos/trendyol-logo.png",
+    invertLogo: true,
+    desc: "iMediaff Türkiye, Trendyol affiliate programı kapsamında içerik üreticilerine başvuru, yönlendirme ve operasyonel süreçlerde destek sağlar. İçerik üreticileri; kampanya dönemleri, link paylaşımı, performans takibi ve program kuralları konusunda düzenli bir yapı ile ilerleyebilir.",
+    subDesc: "Amacımız, içerik üreticilerinin yalnızca link paylaşmasını değil; doğru kampanya, doğru içerik formatı ve doğru takip sistemiyle daha verimli sonuçlar elde etmesini sağlamaktır.",
+    features: ["Program yönlendirmesi", "Kampanya bilgilendirmesi", "Performans takibi", "Operasyonel destek"],
+  },
+  {
+    id: "hepsiburada",
+    badge: "Affiliate Partnerliği",
+    badgeBg: "bg-white text-[#FF5500]",
+    cardBg: "bg-[#FF5500]",
+    title: "Hepsiburada Influencer Affiliate Programı",
+    logoSrc: "/logos/hepsiburada-logo.svg",
+    invertLogo: false,
+    desc: "iMediaff Türkiye, Hepsiburada influencer affiliate programı kapsamında içerik üreticilerine yüksek komisyon modelleri, ürün ve kampanya yönlendirmeleri ile tam ajans desteği sağlar.",
+    subDesc: "Geniş ürün kataloğu ve popüler e-ticaret kampanyalarında doğru hedefleme ve stratejik link paylaşımlarıyla dönüşüm oranlarınızı maksimize edin.",
+    features: ["Yüksek komisyon oranları", "Kategori yönlendirmesi", "Şeffaf gelir takibi", "Ajans desteği"],
+  },
+  {
+    id: "n11",
+    badge: "Affiliate Partnerliği",
+    badgeBg: "bg-white text-[#E31E24]",
+    cardBg: "bg-[#E31E24]",
+    title: "N11 Influencer Affiliate Programı",
+    logoSrc: "/logos/n11-logo.svg",
+    invertLogo: false,
+    desc: "iMediaff Türkiye, N11 affiliate programı kapsamında içerik üreticilerine özel kupon kodları, kategori bazlı komisyon avantajları ve operasyonel rehberlik sunar.",
+    subDesc: "Kupon, kampanya ve özel gün aktivasyonlarıyla kitlenize en uygun fırsatları sunarken, performansa dayalı kazanç modelinizi güçlendirin.",
+    features: ["Kupon & kampanya desteği", "Özel komisyon modelleri", "Performans raporlama", "Hızlı onay"],
+  },
+]
 
 export default function AffiliateProgramsClientPage() {
   return (
@@ -52,7 +81,6 @@ export default function AffiliateProgramsClientPage() {
         <div className="mx-auto max-w-[1600px] px-6 md:px-10 w-full relative z-10">
           <div className="max-w-5xl">
             <motion.div {...fadeUp(0)}>
-
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60 mb-6">
                 / AFFILIATE PROGRAMLARI
               </p>
@@ -77,93 +105,66 @@ export default function AffiliateProgramsClientPage() {
         </div>
       </section>
 
-      {/* ── SECTION 2: PLATFORM OVERVIEW ── */}
-      <section className="py-24 md:py-32 border-b border-white/[0.08] relative">
+      {/* ── SECTION 2: PLATFORM OVERVIEW (TRENDYOL, HEPSIBURADA, N11) ── */}
+      <section className="py-24 md:py-32 border-b border-black/[0.08] relative">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <motion.div {...fadeUp(0)} className="mb-16 md:mb-24">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FE9417]">
-              / Partner Platformumuz
+              / Partner Platformlarımız
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance">
-              Trendyol TrendFam <br />
+              Türkiye&apos;nin Öncü <br />
               <span className="text-[#FE9417]">
-                Resmi Partner Ajansı.
+                Affiliate Programları.
               </span>
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Card 1 - Trendyol */}
-            <motion.div
-              {...fadeUp(0.1)}
-              className="group relative p-8 md:p-12 bg-[#FE9417] border border-[#E5E5E5] transition-all duration-300 flex flex-col justify-between overflow-hidden"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src="/logos/trendyol-logo.png"
-                      alt="Trendyol logosu"
-                      className="h-6 w-auto object-contain brightness-0 invert"
-                    />
-                    <span className="text-white text-lg font-bold">×</span>
-                    <img
-                      src="/logos/imediaff-global-logo.png"
-                      alt="iMediaff logosu"
-                      className="h-8 w-auto object-contain rounded"
-                    />
-                  </div>
-                  <span className="inline-flex bg-white px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-[#FE9417] font-bold">
-                    Resmi Partner Ajans
-                  </span>
-                </div>
-                <p className="text-white leading-relaxed font-sans mb-8">
-                  iMediaff Türkiye, Trendyol TrendFam affiliate programı kapsamında içerik üreticilerine başvuru, yönlendirme ve operasyonel süreçlerde destek sağlar. İçerik üreticileri; kampanya dönemleri, link paylaşımı, performans takibi ve program kuralları konusunda daha düzenli bir yapı ile ilerleyebilir.
-                </p>
-                <p className="text-white/80 leading-relaxed font-sans text-sm mb-8">
-                  Amacımız, içerik üreticilerinin yalnızca link paylaşmasını değil; doğru kampanya, doğru içerik formatı ve doğru takip sistemiyle daha verimli sonuçlar elde etmesini sağlamaktır.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {["Program yönlendirmesi", "Kampanya bilgilendirmesi", "Performans takibi", "Operasyonel destek"].map((reg) => (
-                    <span key={reg} className="inline-flex items-center gap-1.5 border border-white/30 rounded-lg px-3 py-1.5 text-xs font-semibold text-white">
-                      <span className="w-1 h-1 rounded-full bg-white" />
-                      {reg}
+          <div className="flex flex-col gap-8">
+            {PARTNER_PROGRAMS.map((program, idx) => (
+              <motion.div
+                key={program.id}
+                {...fadeUp(0.1 * (idx + 1))}
+                className={`group relative p-8 md:p-12 ${program.cardBg} border border-[#E5E5E5] rounded-3xl transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm`}
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                    <div className="flex items-center">
+                      <img
+                        src={program.logoSrc}
+                        alt={program.title}
+                        className={`h-7 md:h-8 w-auto object-contain ${
+                          program.invertLogo ? "brightness-0 invert" : ""
+                        }`}
+                      />
+                    </div>
+                    <span className={`inline-flex ${program.badgeBg} px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] font-bold rounded-full shadow-sm`}>
+                      {program.badge}
                     </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Card 2 - Info */}
-            <motion.div
-              {...fadeUp(0.2)}
-              className="group relative p-8 md:p-12 bg-white border border-[#E5E5E5] transition-all duration-300 flex flex-col justify-between overflow-hidden text-[#111111]"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-                  <div className="flex items-center gap-3">
-                    <Trophy className="w-8 h-8 text-[#FE9417]" />
                   </div>
-                  <span className="inline-flex bg-[#FE9417]/10 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-[#FE9417] font-bold rounded-full">
-                    Performans Odaklı
-                  </span>
+
+                  <h3 className="font-display text-2xl md:text-4xl font-bold tracking-tight text-white mb-6">
+                    {program.title}
+                  </h3>
+
+                  <p className="text-white leading-relaxed font-sans text-base md:text-lg mb-4 max-w-4xl">
+                    {program.desc}
+                  </p>
+                  <p className="text-white/80 leading-relaxed font-sans text-sm md:text-base mb-8 max-w-4xl">
+                    {program.subDesc}
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2.5">
+                    {program.features.map((feat) => (
+                      <span key={feat} className="inline-flex items-center gap-1.5 border border-white/30 bg-white/10 rounded-lg px-3.5 py-2 text-xs font-semibold text-white">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                        {feat}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="font-display text-3xl font-bold tracking-tight mb-4">
-                  Şeffaf Raporlama ile Takip Edilebilir Gelir
-                </h3>
-                <p className="text-[#555555] leading-relaxed font-sans mb-8">
-                  Affiliate gelir modeli; takip edilebilir linkler, kampanya bazlı yönlendirmeler ve ölçülebilir performans verileri üzerine inşa edilmiştir. Her adım kayıt altında tutulur, süreç şeffaf biçimde aktarılır.
-                </p>
-                <ul className="space-y-3">
-                  {["Ölçülebilir performans raporlaması", "Kampanya bazlı yönlendirme", "Şeffaf komisyon takibi"].map((item) => (
-                    <li key={item} className="flex items-center gap-3">
-                      <Sparkles className="w-4 h-4 text-[#FE9417]" />
-                      <span className="text-sm font-semibold">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -183,13 +184,6 @@ export default function AffiliateProgramsClientPage() {
               <p className="mt-6 max-w-2xl text-base md:text-lg text-white/80 font-sans">
                 Affiliate gelir modeli, size özel takip linkleri üzerinden oluşan performansa dayanır. Kullanıcılar paylaştığınız linkler üzerinden alışveriş yaptığında, program kuralları kapsamında komisyon kazanımı oluşabilir.
               </p>
-            </div>
-            <div className="flex-shrink-0">
-              <img
-                src="/logos/trendyol-logo.png"
-                alt="Trendyol logosu"
-                className="w-[180px] h-auto object-contain brightness-0 invert"
-              />
             </div>
           </motion.div>
 
@@ -302,7 +296,7 @@ export default function AffiliateProgramsClientPage() {
       </section>
 
       {/* ── SECTION 4: HOW IT WORKS ── */}
-      <section className="py-24 md:py-32 border-b border-white/[0.08] relative">
+      <section className="py-24 md:py-32 border-b border-black/[0.08] relative">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <motion.div {...fadeUp(0)} className="mb-16 md:mb-24">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FE9417]">
@@ -367,96 +361,7 @@ export default function AffiliateProgramsClientPage() {
         </div>
       </section>
 
-      {/* ── SECTION 5: IMEDIAFF ADVANTAGE (EDITORIAL) ── */}
-      <section className="py-24 md:py-32 bg-[#FAFAFA] border-y border-[#E5E5E5] relative overflow-hidden">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-          
-          {/* Section Header */}
-          <motion.div {...fadeUp(0)} className="mb-20 md:mb-32 max-w-5xl">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FE9417] font-bold mb-6">
-              / iMEDIAFF AVANTAJI
-            </p>
-            <h2 className="font-display text-[clamp(3rem,6vw,5.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-[#111111] text-balance mb-4">
-              Bir Linkten Fazlası. <br />
-              <span className="text-[#FE9417]">Tam Kapsamlı Affiliate Altyapısı.</span>
-            </h2>
-            <p className="mt-8 text-lg md:text-xl text-[#4B5563] font-sans leading-relaxed max-w-3xl">
-              Affiliate pazarlama yalnızca link paylaşmaktan ibaret değildir. Doğru kampanya seçimi, içerik stratejisi, performans takibi ve düzenli operasyon yönetimiyle sürdürülebilir sonuçlar oluşturulur.
-            </p>
-          </motion.div>
-
-          {/* Advantage Blocks */}
-          <div className="flex flex-col gap-24 md:gap-40">
-            {[
-              {
-                num: "01",
-                label: "/ AVANTAJ 01",
-                title: "Teknik & Operasyonel Destek",
-                desc: "Başvuru, link kullanımı, kampanya yönlendirmeleri ve süreç takibi gibi operasyonel konularda içerik üreticilerine düzenli destek sağlanır. Amaç, program kurallarına uygun ve sorunsuz bir ilerleyiş oluşturmaktır.",
-                img: "/affiliate-programs/tech-shield.jpg",
-                align: "left"
-              },
-              {
-                num: "02",
-                label: "/ AVANTAJ 02",
-                title: "Strateji & Veri Danışmanlığı",
-                desc: "İçerik üreticilerinin hangi ürün, kategori veya kampanya dönemlerinde daha verimli içerik üretebileceğini anlamasına yardımcı oluruz. Performans verileri ve kampanya dinamikleri doğrultusunda daha bilinçli içerik planlaması yapılabilir.",
-                img: "/affiliate-programs/consultancy.jpg",
-                align: "right"
-              },
-              {
-                num: "03",
-                label: "/ AVANTAJ 03",
-                title: "Marka & Kampanya Ağı",
-                desc: "Farklı marka ve kampanya dönemleri, içerik üreticileri için yeni görünürlük ve gelir fırsatları yaratabilir. iMediaff Türkiye, içerik üreticilerinin uygun kampanyalarla daha doğru şekilde eşleşmesini destekler.",
-                img: "/affiliate-programs/brand-network.jpg",
-                align: "left"
-              },
-              {
-                num: "04",
-                label: "/ AVANTAJ 04",
-                title: "Sözleşme & Şeffaf Ödeme",
-                desc: "Program süreçleri, ilgili sözleşme ve platform kuralları çerçevesinde yürütülür. Komisyon ve ödeme süreçleri, programın belirlediği kurallara göre takip edilir ve içerik üreticilerine şeffaf biçimde aktarılır.",
-                img: "/affiliate-programs/legal-payouts.jpg",
-                align: "right"
-              }
-            ].map((block) => (
-              <motion.div
-                key={block.num}
-                {...fadeUp(0.1)}
-                className={`flex flex-col md:flex-row items-center gap-10 md:gap-20 lg:gap-32 ${block.align === "right" ? "md:flex-row-reverse" : ""}`}
-              >
-                {/* Image */}
-                <div className="w-full md:w-1/2">
-                  <div className="relative aspect-[4/3] md:aspect-[5/4] lg:aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-[0_20px_40px_rgb(0,0,0,0.06)] border border-black/5">
-                    <Image
-                      src={block.img}
-                      alt={block.title}
-                      fill
-                      className="object-cover transition-transform duration-700 hover:scale-105"
-                    />
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="w-full md:w-1/2 flex flex-col justify-center">
-                  <div className="mb-6 font-mono text-sm font-bold text-[#FE9417]">
-                    {block.label}
-                  </div>
-                  <h3 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-[#111111] mb-6 leading-[1.1] text-balance">
-                    {block.title}
-                  </h3>
-                  <p className="text-[#4B5563] text-base md:text-lg leading-relaxed font-sans max-w-lg">
-                    {block.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 6: CTA ── */}
+      {/* ── SECTION 5: CTA ── */}
       <section className="bg-[#FE9417] text-white py-24 md:py-36 relative overflow-hidden">
         {/* Subtle glow */}
         <div className="absolute top-1/2 left-1/2 w-[800px] h-[800px] bg-white/8 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />

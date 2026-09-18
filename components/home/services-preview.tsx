@@ -36,8 +36,8 @@ export default function ServicesPreview() {
               dönüştürüyoruz.
             </h2>
           </div>
-          <Link href="/services" className="group inline-flex items-center gap-2 border border-[#E5E5E5] px-5 py-3 text-sm font-semibold text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">
-            Tüm hizmetleri gör
+          <Link href="/contact" className="group inline-flex items-center gap-2 border border-[#E5E5E5] px-5 py-3 text-sm font-semibold text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">
+            Teklif Al
             <span aria-hidden className="transition-transform group-hover:translate-x-1">-&gt;</span>
           </Link>
         </div>

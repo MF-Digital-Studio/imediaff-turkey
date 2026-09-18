@@ -9,18 +9,16 @@ import { cn } from "@/lib/utils"
 const NAV_ITEMS = [
   { label: "Ana Sayfa", href: "/" },
   { label: "Hakkımızda", href: "/about" },
-  { label: "Hizmetler", href: "/services" },
   { label: "Markalar", href: "/brands" },
   { label: "Affiliate Programları", href: "/affiliate-programs" },
   { label: "İçerik Üreticileri", href: "/talent" },
-  { label: "Etkinlikler", href: "/events" },
   { label: "Blog", href: "/blog" },
   { label: "İletişim", href: "/contact" },
 ]
 
 const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/imediaff/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/imediaff-global" },
+  { label: "LinkedIn", href: "https://tr.linkedin.com/company/imediaff" },
   { label: "Twitter", href: "#" },
 ]
 
@@ -208,24 +206,8 @@ export default function SiteNav() {
             })}
           </nav>
 
-          {/* RIGHT: CTA & Mobile Toggle */}
+          {/* RIGHT: Mobile Toggle */}
           <div className="flex items-center gap-4 flex-shrink-0">
-            <Link
-              href="/contact"
-              className={cn(
-                "hidden min-[992px]:inline-flex group relative items-center justify-center gap-2 border px-4 py-2 text-[12px] font-bold uppercase tracking-widest overflow-hidden transition-all duration-[250ms]",
-                isLightNav
-                  ? "border-[#0F172A]/20 text-[#0F172A] hover:border-transparent"
-                  : "border-white/20 text-white hover:border-transparent"
-              )}
-            >
-              {/* Fill layer */}
-              <span className="absolute inset-0 bg-gradient-to-r from-[#FB430A] to-[#FF6B00] translate-y-full group-hover:translate-y-0 transition-transform duration-[250ms] ease-out -z-10" />
-
-              <span className="relative z-10 group-hover:text-white transition-colors duration-[250ms]">Teklif Al</span>
-              <span aria-hidden className="relative z-10 group-hover:text-white transition-all group-hover:translate-x-1 duration-[250ms]">→</span>
-            </Link>
-
             {/* Hamburger Icon */}
             <button
               onClick={() => setOpen(!open)}

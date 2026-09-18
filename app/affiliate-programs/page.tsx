@@ -1,7 +1,7 @@
 import AffiliateProgramsClientPage from "./affiliate-programs-client-page"
 
 export const metadata = {
-  title: "Affiliate (Satış Ortaklığı) Programları | imediaff Türkiye",
+  title: "Affiliate (Satış Ortaklığı) Programları | iMediaff Türkiye",
   description:
     "Türkiye'nin en büyük e-ticaret platformu Trendyol ile performans odaklı affiliate programları. İçerik üreticileri için şeffaf komisyon ve şeffaf yönetim.",
 }

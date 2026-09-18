@@ -7,39 +7,25 @@ const FOOTER_LINKS = {
   "Keşfet": [
     { label: "Ana Sayfa", href: "/" },
     { label: "Hakkımızda", href: "/about" },
-    { label: "Hizmetler", href: "/services" },
     { label: "Markalar", href: "/brands" },
-    { label: "Etkinlikler", href: "/events" },
     { label: "Blog", href: "/blog" },
   ],
   "Hizmetler": [
-    { label: "Affiliate Pazarlama", href: "/services" },
-    { label: "Influencer İş Birlikleri", href: "/services" },
-    { label: "Kampanya Yönetimi", href: "/services" },
-    { label: "Creator Danışmanlığı", href: "/services" },
+    { label: "Affiliate Pazarlama", href: "/contact" },
+    { label: "Influencer İş Birlikleri", href: "/contact" },
+    { label: "Kampanya Yönetimi", href: "/contact" },
+    { label: "Creator Danışmanlığı", href: "/contact" },
   ],
   "İletişim": [
     { label: "info@imediaff.com", href: "mailto:info@imediaff.com" },
     { label: "İstanbul, Türkiye", href: "/contact" },
     { label: "Teklif Al", href: "/contact" },
   ],
-  "Ofis": [
-    {
-      label: "İstanbul Merkez: Fortis Sinanlı Yeni Kadıköy, Kadıköy/İstanbul",
-      href: "/contact",
-      isAddress: true
-    },
-    {
-      label: "Vadistanbul: Bilişim Vadisi, Sarıyer/İstanbul",
-      href: "/contact",
-      isAddress: true
-    }
-  ],
 }
 
 const SOCIAL = [
   { label: "Instagram", href: "https://www.instagram.com/imediaff/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/imediaff-global" },
+  { label: "LinkedIn", href: "https://tr.linkedin.com/company/imediaff" },
 ]
 
 export default function SiteFooter() {
@@ -50,14 +36,14 @@ export default function SiteFooter() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="md:col-span-3"
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
+          className="md:col-span-4"
         >
-          <Link href="/" className="font-display text-lg font-semibold tracking-tight text-[#111111]">imediaff<span className="text-[#FB430A]">.</span></Link>
+          <Link href="/" className="font-display text-lg font-semibold tracking-tight text-[#111111]">iMediaff<span className="text-[#FB430A]">.</span></Link>
           <p className="mt-4 max-w-sm text-sm text-[#666666] leading-relaxed font-sans">Markalara ve içerik üreticilerine affiliate, prodüksiyon ve kampanya yönetimi çözümleri sunuyoruz.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {SOCIAL.map((s) => (
-              <a key={s.label} href={s.href} className="inline-flex items-center gap-2 border border-[#E5E5E5] px-3 py-1.5 text-xs font-mono tracking-widest text-[#666666] hover:border-[#E5E5E5] hover:text-[#111111] transition-colors">{s.label}<span aria-hidden>↗</span></a>
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-[#E5E5E5] px-3 py-1.5 text-xs font-mono tracking-widest text-[#666666] hover:border-[#E5E5E5] hover:text-[#111111] transition-colors">{s.label}<span aria-hidden>↗</span></a>
             ))}
           </div>
           <div className="mt-8">
@@ -75,8 +61,8 @@ export default function SiteFooter() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.1 + (index * 0.1) }}
-            className={heading === "Ofis" ? "md:col-span-3" : "md:col-span-2"}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 + (index * 0.1) }}
+            className="md:col-span-2"
           >
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#111111] font-bold">/ {heading}</p>
             <ul className="mt-6 flex flex-col gap-4">
@@ -84,7 +70,7 @@ export default function SiteFooter() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className={`text-sm text-[#666666] hover:text-[#111111] transition-colors ${'isAddress' in item && item.isAddress ? "font-mono text-xs leading-loose" : "font-sans"}`}
+                    className="text-sm text-[#666666] hover:text-[#111111] transition-colors font-sans"
                   >
                     {item.label}
                   </Link>
@@ -99,22 +85,22 @@ export default function SiteFooter() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const, delay: 0.5 }}
           className="md:col-span-2"
         >
           <div className="flex items-center h-8">
-            <img src="/logo-global.png" alt="imediaff Global" className="h-full w-auto object-contain" />
+            <img src="/logo-global.png" alt="iMediaff Global" className="h-full w-auto object-contain" />
           </div>
           <div className="mt-6">
             <a 
               href="https://imediaff-global.vercel.app/" 
               target="_blank" 
               rel="noopener noreferrer" 
-              aria-label="imediaff Global sitesini yeni sekmede aç"
+              aria-label="iMediaff Global sitesini yeni sekmede aç"
               className="group flex flex-col gap-2"
             >
               <span className="text-sm font-semibold text-[#111111] group-hover:text-[#FB430A] transition-colors inline-flex items-center gap-1">
-                imediaff Global <span aria-hidden>↗</span>
+                iMediaff Global <span aria-hidden>↗</span>
               </span>
               <span className="text-xs text-[#666666] leading-relaxed font-sans mt-1">
                 Global operasyon ve uluslararası yapılanma için ana siteyi ziyaret edin.
@@ -132,7 +118,7 @@ export default function SiteFooter() {
         className="border-t border-[#E5E5E5]"
       >
         <div className="mx-auto max-w-[1600px] px-6 md:px-10 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-[#888888]">© {new Date().getFullYear()} imediaff. Tüm hakları saklıdır.</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#888888]">© {new Date().getFullYear()} iMediaff. Tüm hakları saklıdır.</p>
           <div className="flex items-center gap-6">
             <Link href="/kvkk" className="font-mono text-[10px] uppercase tracking-widest text-[#888888] hover:text-[#111111] transition-colors">KVKK</Link>
             <Link href="#" className="font-mono text-[10px] uppercase tracking-widest text-[#888888] hover:text-[#111111] transition-colors">Gizlilik Politikası</Link>

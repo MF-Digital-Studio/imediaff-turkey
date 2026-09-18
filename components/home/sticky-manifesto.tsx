@@ -14,12 +14,12 @@ const SECTIONS: ManifestoSection[] = [
   {
     kicker: "01 - STRATEJİ",
     title: "Önce sor, sonra planla.",
-    body: "Marka hedefini, pazar konumunu ve hedef kitleyi anlamadan yaratıcı önerilmez. Her kampanya, dinlemekle başlar.",
+    body: "Marka hedefini, pazar konumunu ve hedef kitleyi anlamadan influencer önerilmez. Her kampanya, dinlemekle başlar.",
   },
   {
     kicker: "02 - KÜLTÜR",
     title: "İçerik, kültürle uyuşmazsa çalışmaz.",
-    body: "Türkiye'de neyin işe yayıp neyin yaramadığını yıllarca gözlemledik. Trendler gelip geçer; biz kalıcı uyumu arıyoruz — marka ile yaratıcı arasında, içerik ile topluluk arasında.",
+    body: "Türkiye'de neyin işe yayıp neyin yaramadığını yıllarca gözlemledik. Trendler gelip geçer; biz kalıcı uyumu arıyoruz.",
   },
   {
     kicker: "03 - BÜYÜME",

@@ -221,13 +221,13 @@ export default function ContactClientPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#888888] mb-2">Türkiye Operasyon</p>
-                    <p className="font-mono text-lg text-[#555555]">+90 216 606 53 59</p>
+                    <p className="font-mono text-lg text-[#555555]">+90 544 310 33 76</p>
                   </div>
                 </div>
 
                 <div className="pt-6">
                   <a 
-                    href="https://wa.me/902166065359" 
+                    href="https://wa.me/905443103376" 
                     target="_blank" 
                     rel="noreferrer"
                     className="inline-flex items-center gap-3 rounded-full border border-[#E5E5E5] bg-white/5 px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-white hover:text-[#FB430A] transition-colors"

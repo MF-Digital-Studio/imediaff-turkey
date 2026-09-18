@@ -34,7 +34,7 @@ export default function ContactForm() {
 
           <div className="mt-10 space-y-4 border-t border-border pt-8">
             <InfoRow k="E-Posta" v="info@imediaff.com" href="mailto:info@imediaff.com" />
-            <InfoRow k="Telefon" v="+90 216 606 53 59" href="tel:+902166065359" />
+            <InfoRow k="Telefon" v="+90 544 310 33 76" href="tel:+905443103376" />
             <InfoRow k="Ofis" v="İstanbul, Türkiye" />
             <InfoRow k="Creator Başvuruları" v="info@imediaff.com" href="mailto:info@imediaff.com" />
           </div>

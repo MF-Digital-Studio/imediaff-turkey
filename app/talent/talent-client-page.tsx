@@ -25,7 +25,7 @@ export default function TalentClientPage() {
             <span className="bg-gradient-to-r from-[#FB430A] to-[#FF6B00] bg-clip-text text-transparent">Creator Ağına Katılın.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg md:text-xl text-[#555555] leading-relaxed">
-            Affiliate marketing'i hobi olmaktan çıkarıp profesyonel bir gelir modeline dönüştürüyoruz. Trendyol affiliate sistemini hobi olmaktan çıkarıp profesyonel bir gelir modeline dönüştürmek isteyen içerik üreticileri için uçtan uca destek sunuyoruz.
+            Affiliate Marketing&apos;i hobi olmaktan çıkarıp profesyonel bir gelir modeline dönüştürüyoruz. Affiliate sistemini hobi olmaktan çıkarıp profesyonel bir gelir modeline dönüştürmek isteyen içerik üreticileri için uçtan uca destek sunuyoruz.
           </p>
           <div className="mt-12 flex flex-col sm:flex-row gap-4">
             <Link 
@@ -75,9 +75,9 @@ export default function TalentClientPage() {
             <div className="bg-white/10 border border-white/20 shadow-xl p-10 rounded-3xl relative overflow-hidden">
                <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 blur-3xl rounded-full" />
                <QuoteIcon className="w-12 h-12 text-white/30 mb-6" />
-               <p className="text-2xl font-medium text-white leading-relaxed relative z-10 italic">
-                 "Trendyol affiliate sistemine bireysel olarak katılabilirsiniz; imediaff ise bu süreci profesyonel, sürdürülebilir ve yönetilebilir bir gelir modeline dönüştürür."
-               </p>
+                <p className="text-2xl font-medium text-white leading-relaxed relative z-10 italic">
+                  &quot;iMediaff bu süreci profesyonel, sürdürülebilir ve yönetilebilir bir gelir modeline dönüştürür.&quot;
+                </p>
             </div>
           </div>
         </motion.div>
@@ -101,11 +101,10 @@ export default function TalentClientPage() {
             {[
               { num: "01", title: "30.000+ Takipçi", desc: "Birincil sosyal medya hesabınızda minimum 30.000 takipçi." },
               { num: "02", title: "Organik Etkileşim", desc: "Gerçek, organik ve etkileşim alan bir takipçi kitlesi." },
-              { num: "03", title: "Fatura Kesebilme", desc: "Fatura kesebilme veya geçerli ajans/şirket bağlantısı." },
-              { num: "04", title: "Uygun İçerik", desc: "Hesap türü ve içerik kategorisinin programa uygun olması." },
-              { num: "05", title: "18 Yaş Üzeri", desc: "Geçerli yasal bilgilerle 18 yaşını doldurmuş olmak." },
-              { num: "06", title: "Resmi Form", desc: "Başvuru formunun eksiksiz ve doğru şekilde doldurulması." },
-              { num: "07", title: "Sözleşme Onayı", desc: "Başvuru sonrası sözleşme ve panel onay sürecinin tamamlanması." }
+              { num: "03", title: "Uygun İçerik", desc: "Hesap türü ve içerik kategorisinin programa uygun olması." },
+              { num: "04", title: "18 Yaş Üzeri", desc: "Geçerli yasal bilgilerle 18 yaşını doldurmuş olmak." },
+              { num: "05", title: "Resmi Form", desc: "Başvuru formunun eksiksiz ve doğru şekilde doldurulması." },
+              { num: "06", title: "Sözleşme Onayı", desc: "Başvuru sonrası sözleşme ve panel onay sürecinin tamamlanması." }
             ].map((item, idx) => (
               <div key={idx} className="bg-[#f9fafb] border border-[#e5e7eb] p-8 rounded-2xl hover:border-[#FB430A]/40 transition-colors">
                 <span className="text-[#FB430A] font-mono font-bold text-lg mb-4 block">{item.num}</span>
@@ -405,9 +404,9 @@ export default function TalentClientPage() {
               </div>
               <div className="space-y-4">
                 {[
-                  { title: "Ajans Bağlılığı", desc: "Sözleşme aktifken başka bir affiliate ajansına geçiş veya sistem değişikliği yapılmadan önce imediaff bilgilendirilmelidir." },
+                  { title: "Ajans Bağlılığı", desc: "Sözleşme aktifken başka bir affiliate ajansına geçiş veya sistem değişikliği yapılmadan önce iMediaff bilgilendirilmelidir." },
                   { title: "Etik İçerik", desc: "Siyasi propaganda, ırkçılık, nefret söylemi veya karalayıcı içerikler paylaşılmamalıdır." },
-                  { title: "Marka İtibarı", desc: "Trendyol veya imediaff'in ticari itibarına zarar verebilecek yanlış ya da yanıltıcı içerikler yayınlanmamalıdır." }
+                  { title: "Marka İtibarı", desc: "Trendyol veya iMediaff'in ticari itibarına zarar verebilecek yanlış ya da yanıltıcı içerikler yayınlanmamalıdır." }
                 ].map((item, idx) => (
                   <div key={idx} className="bg-white border border-[#e5e7eb] p-6 rounded-2xl flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-400 flex-shrink-0">

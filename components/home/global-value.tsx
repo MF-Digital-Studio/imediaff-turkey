@@ -10,22 +10,16 @@ import { cn } from "@/lib/utils"
 // UPDATED: Değer önerileri — 3 kart başlık ve açıklama
 const PILLARS = [
   {
-    title: "Doğru Yaratıcı, İlk Seferinde",
-    description: "Creator seçimini sezgiye bırakmıyoruz. Kategoriye, takipçi kalitesine, içerik geçmişine ve marka uyumuna göre filtreliyoruz — sonra öneriyoruz. Yanlış eşleşme hem markyı hem yaratıcıyı yakar; biz ikisini de koruyoruz.",
+    title: "Doğru kitle, doğru etkileşim",
+    description: "Creator seçimini sezgiye bırakmıyoruz. Kategoriye, takipçi kalitesine, içerik geçmişine ve marka uyumuna göre filtreliyoruz.",
     icon: <Target className="w-6 h-6 text-[#FB430A]" strokeWidth={1.5} />,
     glowColor: "rgba(37,99,235,0.15)",
   },
   {
-    title: "Bekleme Yok, Gecikme Yok",
-    description: "Brief'ten içerik yayınına kadar her adımı biz yürütüyoruz. Onaylar, içerik teslimi, revizyon süreçleri — müşteri takip etmek zorunda değil, sonucu görüyor.",
+    title: "Kesintisiz Operasyon",
+    description: "Marka ve Creator arasındaki köprü güven odaklı ve hızlı operasyon temellerinde yükseliyor.",
     icon: <Zap className="w-6 h-6 text-[#FB430A]" strokeWidth={1.5} />,
     glowColor: "rgba(255,138,30,0.15)",
-  },
-  {
-    title: "Her Numara Açık",
-    description: "Erişim, etkileşim, dönüşüm — kampanya sonunda her metrik raporlanır, herhangi bir veriye itiraz etme hakkınız var. Güzel sunumlar değil, gerçek veriler gönderiyoruz.",
-    icon: <ShieldCheck className="w-6 h-6 text-[#FB430A]" strokeWidth={1.5} />,
-    glowColor: "rgba(255,189,30,0.15)",
   },
 ]
 
@@ -76,7 +70,7 @@ export default function GlobalValue() {
                 key={pillar.title}
                 initial={{ opacity: 0, y: 40 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.8, delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] as const }}
                 className="group relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center p-6 md:p-10 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] transition-all duration-500 hover:border-[#FB430A]/50"
                 style={{
                   boxShadow: "0 0 0 rgba(0,0,0,0)",

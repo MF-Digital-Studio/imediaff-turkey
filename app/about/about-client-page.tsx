@@ -1,17 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
-import { useRef } from "react"
-import { motion, useScroll, useTransform } from "motion/react"
-import {
-  TrendingUp, Coins,
-  Scale, Lock,
-  Target, Camera,
-  Film, Zap,
-  Users, Star,
-  Package, Flag,
-} from "lucide-react"
+import { motion } from "motion/react"
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -39,13 +29,6 @@ const METRICS = [
   { value: "360°", label: "Hizmet Kapsamı", sublabel: "Strateji, prodüksiyon, affiliate yönetimi ve raporlama — hepsi içeride." },
 ]
 
-const PARTNERS = [
-  { name: "Amazon", sector: "E-Ticaret" },
-  { name: "Trendyol", sector: "E-Ticaret" },
-  { name: "Çiçeksepeti", sector: "Yaşam" },
-  { name: "Hepsiburada", sector: "Teknoloji" },
-]
-
 const CAPABILITIES = [
   {
     index: "01",
@@ -70,45 +53,6 @@ const CAPABILITIES = [
     title: "Stratejik Danışmanlık",
     description:
       "Pazar konumlandırmasından affiliate program mimarisine kadar uzun vadeli büyüme için strateji geliştiriyoruz. Tek kampanya değil, sürdürülebilir sistem.",
-  },
-]
-
-const CORE_SERVICES = [
-  {
-    PrimaryIcon: TrendingUp,
-    AccentIcon: Coins,
-    title: "Finansal & Stratejik Danışmanlık",
-    description: "Creator ödemeleri, vergi süreçleri ve iş birliği sözleşmelerinde yasal ve mali destek. Hem marka hem yaratıcı tarafı için.",
-  },
-  {
-    PrimaryIcon: Scale,
-    AccentIcon: Lock,
-    title: "Hukuki & Hak Yönetimi",
-    description: "İçerik hakları, gizlilik sözleşmeleri ve KVKK uyumu — her iş birliği hukuki zeminde kurulur, sonradan sorun çıkmaz.",
-  },
-  {
-    PrimaryIcon: Target,
-    AccentIcon: Camera,
-    title: "Reklam & Pazarlama Prodüksiyonu",
-    description: "Sosyal medya içeriğinden reklam filmine, ürün fotoğrafından UGC'ye kadar prodüksiyonu biz üstleniyoruz.",
-  },
-  {
-    PrimaryIcon: Film,
-    AccentIcon: Zap,
-    title: "Kreatif Prodüksiyon",
-    description: "Markanın sesini içeriğe dönüştürüyoruz. Konsept, senaryo, çekim ve kurgu tek ekipte — versiyon karmaşası yok.",
-  },
-  {
-    PrimaryIcon: Users,
-    AccentIcon: Star,
-    title: "Talent Management",
-    description: "İçerik üreticilerinin kariyer yönetimi, marka iş birliği süreçleri ve gelir modellerini birlikte planlıyoruz.",
-  },
-  {
-    PrimaryIcon: Package,
-    AccentIcon: Flag,
-    title: "Marka & Ürün Geliştirme",
-    description: "Creator ekonomisiyle büyümek isteyen markalar için ürün konumlandırma ve pazar geliştirme danışmanlığı.",
   },
 ]
 
@@ -143,13 +87,6 @@ const HOW_WE_WORK = [
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function AboutClientPage() {
-  const brandRef = useRef<HTMLDivElement | null>(null)
-  const { scrollYProgress } = useScroll({
-    target: brandRef,
-    offset: ["start end", "end start"],
-  })
-  const brandY = useTransform(scrollYProgress, [0, 1], [-100, 100])
-
   return (
     <main className="min-h-screen bg-white text-[#111111]">
 
@@ -159,7 +96,7 @@ export default function AboutClientPage() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
           className="mx-auto max-w-[1600px] px-6 md:px-10"
         >
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#888888]">
@@ -168,8 +105,8 @@ export default function AboutClientPage() {
           <h1 className="mt-6 font-display text-[clamp(3rem,11vw,11rem)] font-bold leading-[0.85] tracking-[-0.05em] text-balance text-[#111111]">
             Etkiyi Ölçülebilir Kılıyoruz.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#888888] md:text-xl">
-            imediaff, 2019'da İstanbul'da kuruldu. Bugün Trendyol'un resmi partner ajansı olarak 10.000'den fazla içerik üreticisini markalarla buluşturuyor — influencer eşleştirmeden affiliate yönetimine, kampanya prodüksiyonundan mali danışmanlığa kadar her adım tek çatı altında.
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#888888] md:text-xl font-sans">
+            iMediaff, 2019&apos;da İstanbul&apos;da kuruldu. Bugün Trendyol&apos;un resmi partner ajansı olarak 10.000&apos;den fazla içerik üreticisini markalarla buluşturuyor — influencer eşleştirmeden affiliate yönetimine, kampanya prodüksiyonuna kadar her adım tek çatı altında.
           </p>
         </motion.div>
       </section>
@@ -199,7 +136,7 @@ export default function AboutClientPage() {
                 <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-white">
                   {item.city}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-white/80">
+                <p className="mt-3 text-sm leading-relaxed text-white/80">
                   {item.note}
                 </p>
               </motion.article>
@@ -208,28 +145,10 @@ export default function AboutClientPage() {
         </motion.div>
       </section>
 
-      {/* ── Legacy of Influence (White Theme) ── */}
-      <section className="bg-white text-[#111111] py-16 md:py-28 relative z-10 border-b border-[#E5E5E5]">
+      {/* ── Metrics Strip (White Theme) ── */}
+      <section className="bg-white text-[#111111] py-16 md:py-24 border-b border-[#E5E5E5]">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 0.7 }}
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A]">
-              / Ekosistem
-            </p>
-            <h2 className="mt-6 font-display text-[clamp(2.5rem,7vw,6.5rem)] font-bold leading-[0.88] tracking-[-0.045em] text-balance text-[#111111]">
-              Güçlü Bir<br />Ekosistem.
-            </h2>
-            <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#888888] md:text-lg">
-              Tek bir hizmetle değil, birbirine bağlı bir sistemle çalışıyoruz. Markalar, içerik üreticileri ve platformlar — üçü aynı ekosistemin parçası, üçü aynı ekip tarafından yönetiliyor.
-            </p>
-          </motion.div>
-
-          {/* Metrics */}
-          <div className="mt-16 grid grid-cols-1 gap-px border border-[#E5E5E5] bg-[#E5E5E5] sm:grid-cols-3 rounded-xl overflow-hidden">
+          <div className="grid grid-cols-1 gap-px border border-[#E5E5E5] bg-[#E5E5E5] md:grid-cols-3 rounded-2xl overflow-hidden">
             {METRICS.map((m, i) => (
               <motion.div
                 key={m.label}
@@ -252,39 +171,6 @@ export default function AboutClientPage() {
                 </p>
               </motion.div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Brand Visual Divider (Immersive Section Break) ── */}
-      <section
-        ref={brandRef}
-        className="relative w-full aspect-[2/1] min-h-[400px] max-h-[1000px] overflow-hidden bg-white text-[#111111]"
-      >
-        <motion.div style={{ y: brandY }} className="absolute inset-0 scale-[1.2]">
-          <Image
-            src="/brand.png"
-            alt="imediaff Türkiye brand visual"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            style={{
-              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)',
-              maskImage: 'linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)'
-            }}
-          />
-        </motion.div>
-
-        {/* Caption */}
-        <div className="absolute inset-0 flex items-end">
-          <div className="mx-auto w-full max-w-[1600px] px-6 md:px-10 pb-12 md:pb-24">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/80">
-              / Sistem
-            </p>
-            <p className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight text-white md:text-5xl lg:text-6xl drop-shadow-2xl">
-              Her kampanya bir izlenim bırakır. Biz sonucu ölçeriz.
-            </p>
           </div>
         </div>
       </section>
@@ -368,117 +254,6 @@ export default function AboutClientPage() {
                 </div>
                 <h3 className="font-display text-xl font-bold text-white mb-3">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-white/80">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Core Services (White Theme) ── */}
-      <section className="bg-white text-[#111111] pt-16 pb-16 md:pt-20 md:pb-28 relative overflow-hidden z-10 border-t border-[#E5E5E5]">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-[#FB430A]/10 to-[#FF6B00]/10 blur-[100px] rounded-full opacity-50" />
-
-        <div className="mx-auto max-w-[1600px] px-6 md:px-10 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 0.7 }}
-            className="mb-14 md:mb-20"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A]">
-              / Uzmanlık alanlarımız
-            </p>
-            <h2 className="mt-5 font-display text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance text-[#111111]">
-              Uçtan Uca <br className="hidden md:block" /> Dijital Yetkinlik.
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-4 lg:pb-24">
-            {CORE_SERVICES.map((service, i) => (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className={`group relative overflow-hidden rounded-2xl bg-[#E5E5E5] border border-[#E5E5E5] p-[1px] transition-all duration-500 hover:shadow-lg hover:border-[#FB430A]/30 ${i % 3 === 1 ? 'lg:translate-y-12' : i % 3 === 2 ? 'lg:translate-y-24' : ''}`}
-              >
-                <div className="absolute inset-0 bg-[#FAFAFA] transition-colors duration-500 group-hover:bg-gradient-to-r group-hover:from-[#FB430A] group-hover:via-[#FA1702] group-hover:to-[#FB430A]" />
-
-                <div className="relative flex flex-col h-full bg-white rounded-[15px] p-8 md:p-10">
-                  <div className="absolute -right-12 -top-12 w-48 h-48 bg-[#FAFAFA] rounded-full blur-2xl group-hover:bg-gradient-to-br group-hover:from-[#FB430A]/10 group-hover:to-[#FB430A]/10 transition-colors duration-700" />
-
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="mb-10 relative inline-flex h-20 w-20 items-center justify-center transition-transform duration-500 group-hover:scale-110">
-                      <div className="absolute inset-0 rounded-2xl bg-[#FAFAFA] ring-1 ring-[#E5E5E5] transition-colors duration-500 group-hover:ring-[#FB430A]/40" />
-                      <service.PrimaryIcon
-                        size={36}
-                        strokeWidth={1.4}
-                        className="relative z-10 text-[#111111] transition-all duration-500 group-hover:text-[#FB430A]"
-                        style={{
-                          filter: "none",
-                        }}
-                      />
-                      <service.AccentIcon
-                        size={16}
-                        strokeWidth={2}
-                        className="absolute bottom-2 right-2 z-20 text-[#FB430A] transition-all duration-500 group-hover:text-[#FB430A]"
-                      />
-                    </div>
-                    <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#111111] mb-4">
-                      {service.title}
-                    </h3>
-                    <p className="mt-auto text-base leading-relaxed text-[#888888] font-sans">
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Strategic Partnerships (White Theme) ── */}
-      <section className="bg-[#FB430A] text-white py-16 md:py-24 border-t border-white/20">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 0.7 }}
-            className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
-          >
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/80">
-                / Partnerlerimiz
-              </p>
-              <h2 className="mt-5 font-display text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-white">
-                Sektör Liderleriyle<br />Güçlü İş Birlikleri.
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-white/90 md:text-base">
-              Amazon, Trendyol, Çiçeksepeti ve Hepsiburada ile resmi partner olarak çalışıyoruz. Tercih tesadüf değil; ölçek, güven ve tutarlı sonuçların birikimi.
-            </p>
-          </motion.div>
-
-          <div className="mt-12 grid grid-cols-2 gap-px border border-white/20 bg-white/20 md:grid-cols-4 rounded-xl overflow-hidden">
-            {PARTNERS.map((p, i) => (
-              <motion.div
-                key={p.name}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="group bg-white/10 px-6 py-8 transition-colors duration-300 hover:bg-white/20 md:px-8 md:py-10"
-              >
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 transition-colors duration-300 group-hover:text-white">
-                  {p.sector}
-                </p>
-                <p className="mt-3 font-display text-2xl font-bold tracking-[-0.03em] text-white md:text-3xl">
-                  {p.name}
-                </p>
               </motion.div>
             ))}
           </div>

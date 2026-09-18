@@ -19,14 +19,14 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "imediaff Türkiye | Influencer & Affiliate Pazarlama Ajansı",
+  title: "iMediaff Türkiye | Influencer & Affiliate Pazarlama Ajansı",
   description:
-    "imediaff Türkiye, markalar ve içerik üreticilerini Trendyol TrendFam ekosisteminde performans odaklı influencer ve affiliate iş birlikleriyle buluşturur.",
+    "iMediaff Türkiye, markalar ve içerik üreticilerini influencer ve affiliate iş birlikleriyle buluşturur.",
   generator: "v0.app",
   openGraph: {
-    title: "imediaff Türkiye | Influencer & Affiliate Pazarlama Ajansı",
+    title: "iMediaff Türkiye | Influencer & Affiliate Pazarlama Ajansı",
     description:
-      "imediaff Türkiye, markalar ve içerik üreticilerini Trendyol TrendFam ekosisteminde performans odaklı influencer ve affiliate iş birlikleriyle buluşturur.",
+      "iMediaff Türkiye, markalar ve içerik üreticilerini influencer ve affiliate iş birlikleriyle buluşturur.",
     type: "website",
   },
   icons: {

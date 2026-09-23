@@ -97,19 +97,11 @@ export default function LenisProvider({ children }: LenisProviderProps) {
 
     rafId = requestAnimationFrame(raf)
 
-    // motion/react useScroll benzeri scroll dinleyicilerinin her frame senkron kalmasina yardimci olur.
-    const syncMotionScroll = () => {
-      window.dispatchEvent(new Event("scroll"))
-    }
-
-    lenis.on("scroll", syncMotionScroll)
-
     return () => {
       cancelAnimationFrame(rafId)
       if (lerpAnimationFrameRef.current) {
         cancelAnimationFrame(lerpAnimationFrameRef.current)
       }
-      lenis.off("scroll", syncMotionScroll)
       lenis.destroy()
       lenisRef.current = null
       lerpAnimationFrameRef.current = null

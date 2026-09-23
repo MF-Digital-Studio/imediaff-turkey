@@ -197,11 +197,16 @@ export async function POST(request: Request) {
     })
 
     if (error) {
-      console.error("Contact email delivery failed.")
+      console.error("Contact email delivery failed.", {
+        name: error.name,
+        message: error.message,
+      })
       return errorResponse(500, "E-posta gönderilemedi.")
     }
-  } catch {
-    console.error("Contact email delivery failed.")
+  } catch (error) {
+    console.error("Contact email delivery failed.", {
+      message: error instanceof Error ? error.message : "Unknown error",
+    })
     return errorResponse(500, "E-posta gönderilemedi.")
   }
 

@@ -1,304 +1,209 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 
-const SUBJECTS_BY_TYPE = {
-  brand: "Yeni Marka Başvurusu - imediaff Türkiye",
-  creator: "Yeni Creator Başvurusu - imediaff Türkiye",
-  trendyol: "Yeni Trendyol Affiliate Başvurusu - imediaff Türkiye",
-  noon: "Yeni Noon Affiliate Başvurusu - imediaff Türkiye",
-} as const
-
-const FORM_LABELS: Record<string, string> = {
-  name: "First Name / Full Name",
-  surname: "Surname",
-  email: "Email Address",
-  trendyolEmail: "Trendyol E-mail Address",
-  contactEmail: "Contact E-mail Address",
-  phone: "Phone / WhatsApp",
-  companyName: "Company / Brand Name",
-  website: "Website or Social Media",
-  region: "Target / Audience Region",
-  serviceInterest: "Service Interest",
-  hasTrendyolAccount: "Has Trendyol Account?",
-  instagram: "Instagram Profile / Link",
-  tiktok: "TikTok Profile / Link",
-  youtube: "YouTube Profile / Link",
-  snapchat: "Snapchat Handle",
-  gender: "Gender",
-  telegram: "Telegram Link",
-  followers: "Follower Count",
-  category: "Content Category",
-  country: "Country",
-  message: "Message / Campaign Brief",
+type ContactFormType = "brand" | "creator" | "trendyol" | "hepsiburada" | "n11"
+type Field = { key: string; label: string; required?: boolean }
+type FormMetadata = {
+  name: string
+  subject: string
+  replyToKey: "email" | "contactEmail"
+  fields: Field[]
 }
 
+const FORM_TYPES: ContactFormType[] = ["brand", "creator", "trendyol", "hepsiburada", "n11"]
+
+const creatorFields: Field[] = [
+  { key: "name", label: "Ad", required: true },
+  { key: "surname", label: "Soyad", required: true },
+  { key: "email", label: "E-posta Adresi", required: true },
+  { key: "phone", label: "Telefon / WhatsApp", required: true },
+  { key: "country", label: "Ülke", required: true },
+  { key: "instagram", label: "Instagram" },
+  { key: "tiktok", label: "TikTok" },
+  { key: "youtube", label: "YouTube" },
+  { key: "message", label: "Eklemek İstedikleriniz" },
+]
+
+const marketplaceFields = (marketplace: string): Field[] => [
+  { key: "name", label: "Ad", required: true },
+  { key: "surname", label: "Soyad", required: true },
+  { key: "phone", label: "Telefon / WhatsApp", required: true },
+  { key: "marketplaceEmail", label: marketplace + " Hesap E-postası", required: true },
+  { key: "contactEmail", label: "İletişim E-postası", required: true },
+  { key: "country", label: "Ülke", required: true },
+  { key: "instagram", label: "Instagram" },
+  { key: "tiktok", label: "TikTok" },
+  { key: "youtube", label: "YouTube" },
+  { key: "message", label: "Not" },
+]
+
+const FORM_METADATA: Record<ContactFormType, FormMetadata> = {
+  brand: {
+    name: "Marka Başvurusu",
+    subject: "Yeni Marka Başvurusu - imediaff Türkiye",
+    replyToKey: "email",
+    fields: [
+      { key: "name", label: "Ad Soyad", required: true },
+      { key: "email", label: "Kurumsal E-posta Adresi", required: true },
+      { key: "companyName", label: "Marka / Şirket Adı", required: true },
+      { key: "website", label: "Web Sitesi", required: true },
+      { key: "region", label: "Hedef Bölge", required: true },
+      { key: "serviceInterest", label: "İlgilenilen Hizmet", required: true },
+      { key: "message", label: "Mesaj / Kampanya Detayları", required: true },
+    ],
+  },
+  creator: {
+    name: "Creator Başvurusu",
+    subject: "Yeni Creator Başvurusu - imediaff Türkiye",
+    replyToKey: "email",
+    fields: creatorFields,
+  },
+  trendyol: {
+    name: "Trendyol Başvurusu",
+    subject: "Yeni Trendyol Başvurusu - imediaff Türkiye",
+    replyToKey: "contactEmail",
+    fields: marketplaceFields("Trendyol"),
+  },
+  hepsiburada: {
+    name: "Hepsiburada Başvurusu",
+    subject: "Yeni Hepsiburada Başvurusu - imediaff Türkiye",
+    replyToKey: "contactEmail",
+    fields: marketplaceFields("Hepsiburada"),
+  },
+  n11: {
+    name: "N11 Başvurusu",
+    subject: "Yeni N11 Başvurusu - imediaff Türkiye",
+    replyToKey: "contactEmail",
+    fields: marketplaceFields("N11"),
+  },
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+
+const isContactFormType = (value: unknown): value is ContactFormType =>
+  typeof value === "string" && FORM_TYPES.includes(value as ContactFormType)
+
+const valueOf = (body: Record<string, unknown>, key: string) =>
+  typeof body[key] === "string" ? body[key].trim() : ""
+
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character] || character)
+
+const errorResponse = (status: number, error: string) =>
+  NextResponse.json({ success: false, error }, { status })
+
 export async function POST(request: Request) {
+  let body: unknown
+
   try {
-    const body = await request.json()
-    const { formType, botfield, submittedAt } = body
+    body = await request.json()
+  } catch {
+    return errorResponse(400, "Geçersiz istek gövdesi.")
+  }
 
-    // 1. Honeypot check: silently reject/neutral response if the honeypot field is filled
-    if (botfield) {
-      console.warn("Honeypot triggered. Silently ignoring request.")
-      return NextResponse.json(
-        { success: true, message: "Submission processed successfully." },
-        { status: 200 }
-      )
+  if (!isRecord(body)) {
+    return errorResponse(400, "Geçersiz istek gövdesi.")
+  }
+
+  if (valueOf(body, "botfield")) {
+    return NextResponse.json({ success: true }, { status: 200 })
+  }
+
+  if (!isContactFormType(body.formType)) {
+    return errorResponse(400, "Geçersiz form türü.")
+  }
+
+  const metadata = FORM_METADATA[body.formType]
+  const values = Object.fromEntries(
+    metadata.fields.map(({ key }) => [key, valueOf(body, key)])
+  ) as Record<string, string>
+
+  for (const field of metadata.fields) {
+    if (field.required && !values[field.key]) {
+      return errorResponse(400, field.label + " alanı zorunludur.")
     }
+  }
 
-    if (!formType || !["brand", "creator", "trendyol", "noon"].includes(formType)) {
-      return NextResponse.json(
-        { error: "Invalid form type." },
-        { status: 400 }
-      )
+  const emailKeys = body.formType === "brand" || body.formType === "creator"
+    ? ["email"]
+    : ["marketplaceEmail", "contactEmail"]
+
+  for (const key of emailKeys) {
+    if (!EMAIL_REGEX.test(values[key])) {
+      const label = metadata.fields.find((field) => field.key === key)?.label || "E-posta"
+      return errorResponse(400, label + " geçerli değil.")
     }
+  }
 
-    // 2. Validate required fields based on form type
-    const requiredFields: Record<string, string[]> = {
-      brand: ["name", "email", "companyName", "website", "region", "serviceInterest", "message"],
-      creator: ["name", "surname", "phone", "country"],
-      trendyol: ["name", "surname", "phone", "country", "trendyolEmail", "contactEmail"],
-      noon: ["name", "surname", "gender", "email", "phone"],
-    }
+  const apiKey = process.env.RESEND_API_KEY
+  const fromEmail = process.env.CONTACT_FROM_EMAIL
+  const toEmail = process.env.CONTACT_TO_EMAIL
 
-    const fields = requiredFields[formType]
-    for (const field of fields) {
-      if (!body[field] || (typeof body[field] === "string" && !body[field].trim())) {
-        return NextResponse.json(
-          { error: `Missing required field: ${FORM_LABELS[field] || field}` },
-          { status: 400 }
-        )
-      }
-    }
+  if (!apiKey || !fromEmail || !toEmail) {
+    console.error("Contact email configuration is incomplete.")
+    return errorResponse(500, "E-posta gönderilemedi.")
+  }
 
-    // Simple email validation
-    const email = body.email
-    if (formType !== "creator") {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-      if (!email || !emailRegex.test(email)) {
-        return NextResponse.json(
-          { error: "Please enter a valid email address." },
-          { status: 400 }
-        )
-      }
-    }
+  const submittedAt = valueOf(body, "submittedAt")
+  const submittedDate = submittedAt ? new Date(submittedAt) : new Date()
+  const date = Number.isNaN(submittedDate.getTime()) ? new Date() : submittedDate
+  const formattedDate = date.toLocaleString("tr-TR", {
+    dateStyle: "long",
+    timeStyle: "short",
+  })
 
-    // 3. Resend setup and configuration validation
-    const apiKey = process.env.RESEND_API_KEY
-    const fromEmail = process.env.CONTACT_FROM_EMAIL
-    const toEmail = process.env.CONTACT_TO_EMAIL
+  const submittedFields = metadata.fields.filter(({ key }) => values[key])
+  const htmlRows = submittedFields.map(({ key, label }) => {
+    const value = escapeHtml(values[key])
+    const isEmail = ["email", "marketplaceEmail", "contactEmail"].includes(key)
+    const displayedValue = isEmail ? '<a href="mailto:' + value + '">' + value + "</a>" : value
+    return "<tr><th>" + escapeHtml(label) + "</th><td>" + displayedValue + "</td></tr>"
+  }).join("")
+  const textFields = submittedFields.map(({ key, label }) => label + ": " + values[key]).join("\\n")
 
-    if (!apiKey) {
-      console.error("Missing RESEND_API_KEY environment variable.")
-      return NextResponse.json(
-        { error: "Email service configuration error. Please try again later." },
-        { status: 500 }
-      )
-    }
+  const html = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>' +
+    escapeHtml(metadata.subject) +
+    '</title></head><body style="font-family:Arial,sans-serif;color:#111;line-height:1.5">' +
+    '<h1 style="font-size:20px">' + escapeHtml(metadata.name) + "</h1>" +
+    "<p>Form türü: <strong>" + escapeHtml(metadata.name) + "</strong></p>" +
+    '<table style="border-collapse:collapse;width:100%;max-width:640px"><tbody>' +
+    htmlRows +
+    "</tbody></table><p>Başvuru tarihi: " + escapeHtml(formattedDate) + "</p>" +
+    '<p style="color:#666">Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.</p>' +
+    "</body></html>"
 
-    if (!fromEmail || !toEmail) {
-      console.error("Missing CONTACT_FROM_EMAIL or CONTACT_TO_EMAIL environment variable.")
-      return NextResponse.json(
-        { error: "Email service configuration error. Please try again later." },
-        { status: 500 }
-      )
-    }
+  const text = metadata.name + "\\nForm türü: " + metadata.name + "\\n\\n" +
+    textFields + "\\n\\nBaşvuru tarihi: " + formattedDate +
+    "\\n\\nBu başvuru imediaff Türkiye web sitesinden yapılmıştır."
 
-    // Initialize Resend
+  try {
     const resend = new Resend(apiKey)
-
-    // Formatted current date and time (using submittedAt if provided, otherwise server time)
-    const dateObj = submittedAt ? new Date(submittedAt) : new Date()
-    const dateTimeString = dateObj.toLocaleString("en-US", {
-      timeZone: "UTC",
-      dateStyle: "full",
-      timeStyle: "long",
-    })
-
-    const emailSubject = SUBJECTS_BY_TYPE[formType as keyof typeof SUBJECTS_BY_TYPE]
-
-    // Construct table rows for HTML content
-    const fieldKeys = [
-      "name",
-      "surname",
-      "gender",
-      "email",
-      "trendyolEmail",
-      "contactEmail",
-      "phone",
-      "companyName",
-      "website",
-      "region",
-      "serviceInterest",
-      "hasTrendyolAccount",
-      "instagram",
-      "tiktok",
-      "youtube",
-      "snapchat",
-      "telegram",
-      "followers",
-      "category",
-      "country",
-    ]
-
-    let tableRowsHtml = ""
-    let textContentFields = ""
-
-    for (const key of fieldKeys) {
-      // Check if this key exists in the payload and is not undefined/empty
-      if (body[key] !== undefined && body[key] !== null && body[key] !== "") {
-        // Skip duplicate email display for Trendyol since contactEmail is also displayed
-        if (formType === "trendyol" && key === "email") {
-          continue
-        }
-        const label = FORM_LABELS[key] || key
-        const value = body[key]
-
-        tableRowsHtml += `
-          <div class="field-group">
-            <div class="label">${label}</div>
-            <div class="value">${key === "email" || key === "trendyolEmail" || key === "contactEmail" ? `<a href="mailto:${value}">${value}</a>` : value}</div>
-          </div>
-        `
-
-        textContentFields += `${label}: ${value}\n`
-      }
-    }
-
-    const messageVal = body.message || ""
-    const formTypeName = {
-      brand: "Brand Inquiry",
-      creator: "Creator Application",
-      trendyol: "Trendyol Affiliate Application",
-      noon: "Noon Affiliate Application",
-    }[formType as "brand" | "creator" | "trendyol" | "noon"]
-
-    const THEMES: Record<
-      "brand" | "creator" | "trendyol" | "noon",
-      {
-        headerBg: string
-        headerTextColor: string
-        accentColor: string
-      }
-    > = {
-      brand: {
-        headerBg: "linear-gradient(135deg, #FB430A 0%, #FF6B00 100%)",
-        headerTextColor: "#ffffff",
-        accentColor: "#FB430A",
-      },
-      creator: {
-        headerBg: "linear-gradient(135deg, #FB430A 0%, #FF6B00 100%)",
-        headerTextColor: "#ffffff",
-        accentColor: "#FB430A",
-      },
-      trendyol: {
-        headerBg: "#ffa101",
-        headerTextColor: "#ffffff",
-        accentColor: "#ffa101",
-      },
-      noon: {
-        headerBg: "#FB430A",
-        headerTextColor: "#111827", // Dark text for readability on yellow
-        accentColor: "#000000", // Legible black for highlights/links
-      },
-    }
-
-    const currentTheme = THEMES[formType as "brand" | "creator" | "trendyol" | "noon"] || THEMES.brand
-
-    const htmlContent = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <meta charset="utf-8">
-          <title>${emailSubject}</title>
-          <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f9fafb; color: #111827; margin: 0; padding: 20px; }
-            .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #e5e7eb; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-            .header { background: ${currentTheme.headerBg}; padding: 30px 20px; text-align: center; color: ${currentTheme.headerTextColor}; }
-            .header h1 { margin: 0; font-size: 24px; font-weight: bold; letter-spacing: -0.025em; color: ${currentTheme.headerTextColor}; }
-            .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; color: ${currentTheme.headerTextColor}; }
-            .content { padding: 30px 20px; }
-            .field-group { margin-bottom: 20px; border-bottom: 1px solid #f3f4f6; padding-bottom: 15px; }
-            .field-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-            .label { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: #6b7280; margin-bottom: 5px; }
-            .value { font-size: 16px; color: #1f2937; line-height: 1.5; }
-            .value a { color: ${currentTheme.accentColor}; text-decoration: none; font-weight: 500; }
-            .message-box { background: #f3f4f6; border-left: 4px solid ${currentTheme.accentColor}; padding: 15px; border-radius: 4px; font-style: italic; white-space: pre-line; }
-            .footer { background-color: #f9fafb; padding: 20px; text-align: center; font-size: 12px; color: #9ca3af; border-top: 1px solid #e5e7eb; }
-          </style>
-        </head>
-        <body>
-          <div class="container">
-            <div class="header">
-              <h1>New Submission Received</h1>
-              <p>${formTypeName}</p>
-            </div>
-            <div class="content">
-              <div class="field-group">
-                <div class="label">Form Type</div>
-                <div class="value" style="font-weight: bold; color: ${currentTheme.accentColor};">${formTypeName}</div>
-              </div>
-
-              ${tableRowsHtml}
-              
-              ${messageVal ? `
-              <div class="field-group">
-                <div class="label">${formType === "creator" ? "Is there anything else you would like to mention?" : "Message / Details"}</div>
-                <div class="value message-box">${messageVal}</div>
-              </div>
-              ` : ""}
-              
-              <div class="field-group">
-                <div class="label">Submitted At</div>
-                <div class="value">${dateTimeString} (UTC)</div>
-              </div>
-            </div>
-            <div class="footer">
-              Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.
-            </div>
-          </div>
-        </body>
-      </html>
-    `
-
-    const textContent = `
-New Form Submission
---------------------------------------------------
-Form Type: ${formTypeName}
-Submitted At: ${dateTimeString} (UTC)
---------------------------------------------------
-${textContentFields}${messageVal ? `${formType === "creator" ? "Is there anything else you would like to mention?" : "Message / Details"}: ${messageVal}\n` : ""}
---------------------------------------------------
-Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.
-    `
-
-    // 5. Send email via Resend
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: fromEmail,
       to: toEmail,
-      subject: emailSubject,
-      html: htmlContent,
-      text: textContent,
-      ...(email ? { replyTo: email } : {}),
+      subject: metadata.subject,
+      html,
+      text,
+      replyTo: values[metadata.replyToKey],
     })
 
     if (error) {
-      console.error("Resend API Error details:", error)
-      return NextResponse.json(
-        { error: "Failed to process form submission. Please try again later." },
-        { status: 500 }
-      )
+      console.error("Contact email delivery failed.")
+      return errorResponse(500, "E-posta gönderilemedi.")
     }
-
-    return NextResponse.json(
-      { success: true, message: "Submission processed successfully.", id: data?.id },
-      { status: 200 }
-    )
-  } catch (err: unknown) {
-    console.error("Server-side contact API failure:", err)
-    return NextResponse.json(
-      { error: "An unexpected error occurred. Please try again later." },
-      { status: 500 }
-    )
+  } catch {
+    console.error("Contact email delivery failed.")
+    return errorResponse(500, "E-posta gönderilemedi.")
   }
+
+  return NextResponse.json({ success: true }, { status: 200 })
 }

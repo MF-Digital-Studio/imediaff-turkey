@@ -9,8 +9,59 @@ const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-8% 0px" },
-  transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] as const },
 })
+
+type FormType = "brand" | "creator" | "trendyol" | "hepsiburada" | "n11"
+
+type FormState = {
+  name: string
+  surname: string
+  email: string
+  phone: string
+  companyName: string
+  website: string
+  serviceInterest: string
+  instagram: string
+  tiktok: string
+  youtube: string
+  country: string
+  marketplaceEmail: string
+  contactEmail: string
+  message: string
+  botfield: string
+}
+
+const FORM_OPTIONS: { id: FormType; label: string; desc: string }[] = [
+  { id: "brand", label: "Marka Başvurusu", desc: "Markalar ve Ajanslar İçin" },
+  { id: "creator", label: "Creator Başvurusu", desc: "İçerik Üreticileri İçin" },
+  { id: "trendyol", label: "Trendyol", desc: "Affiliate Başvurusu" },
+  { id: "hepsiburada", label: "Hepsiburada", desc: "Affiliate Başvurusu" },
+  { id: "n11", label: "N11", desc: "Affiliate Başvurusu" },
+]
+
+const MARKETPLACE_FORM_TYPES = new Set<FormType>(["trendyol", "hepsiburada", "n11"])
+
+const createInitialFormState = (): FormState => ({
+  name: "",
+  surname: "",
+  email: "",
+  phone: "",
+  companyName: "",
+  website: "",
+  serviceInterest: "",
+  instagram: "",
+  tiktok: "",
+  youtube: "",
+  country: "Türkiye",
+  marketplaceEmail: "",
+  contactEmail: "",
+  message: "",
+  botfield: "",
+})
+
+const isFormType = (value: string | null): value is FormType =>
+  FORM_OPTIONS.some((option) => option.id === value)
 
 const OFFICES = [
   {
@@ -40,23 +91,8 @@ const FAQS = [
 
 export default function ContactClientPage() {
   const searchParams = useSearchParams()
-  const [formType, setFormType] = useState<"brand" | "creator">("brand")
-  
-  const [formState, setFormState] = useState({
-    name: "",
-    surname: "",
-    email: "",
-    phone: "",
-    companyName: "",
-    website: "",
-    serviceInterest: "",
-    instagram: "",
-    tiktok: "",
-    youtube: "",
-    country: "Türkiye",
-    message: "",
-    botfield: "", // Honeypot spam prevention
-  })
+  const [formType, setFormType] = useState<FormType>("brand")
+  const [formState, setFormState] = useState<FormState>(createInitialFormState)
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null)
@@ -65,12 +101,12 @@ export default function ContactClientPage() {
   // Listen to search params for preselection
   useEffect(() => {
     const typeParam = searchParams.get("type")
-    if (typeParam === "brand" || typeParam === "creator") {
+    if (isFormType(typeParam)) {
       setFormType(typeParam)
     }
   }, [searchParams])
 
-  const handleFormTypeChange = (type: "brand" | "creator") => {
+  const handleFormTypeChange = (type: FormType) => {
     setFormType(type)
     setSubmitSuccess(null)
     setSubmitError(null)
@@ -79,15 +115,20 @@ export default function ContactClientPage() {
     window.history.replaceState(null, "", newUrl)
   }
 
+  const updateField = <Key extends keyof FormState>(key: Key, value: FormState[Key]) => {
+    setFormState((current) => ({ ...current, [key]: value }))
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
     setSubmitSuccess(null)
     setSubmitError(null)
 
-    // Validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!formState.email.trim() || !emailRegex.test(formState.email)) {
+    const isMarketplaceForm = MARKETPLACE_FORM_TYPES.has(formType)
+
+    if (!isMarketplaceForm && (!formState.email.trim() || !emailRegex.test(formState.email))) {
       setSubmitError("Lütfen geçerli bir e-posta adresi girin.")
       setIsSubmitting(false)
       return
@@ -115,32 +156,57 @@ export default function ContactClientPage() {
         setIsSubmitting(false)
         return
       }
+    } else if (isMarketplaceForm) {
+      if (!formState.name.trim() || !formState.surname.trim() || !formState.phone.trim() || !formState.country.trim()) {
+        setSubmitError("Lütfen zorunlu tüm alanları doldurun.")
+        setIsSubmitting(false)
+        return
+      }
+      if (!emailRegex.test(formState.marketplaceEmail) || !emailRegex.test(formState.contactEmail)) {
+        setSubmitError("Lütfen geçerli e-posta adresleri girin.")
+        setIsSubmitting(false)
+        return
+      }
     }
 
-    // Construct request body based on form type
     const payload = {
       formType,
       submittedAt: new Date().toISOString(),
       botfield: formState.botfield,
-      ...(formType === "brand" ? {
-        name: formState.name,
-        email: formState.email,
-        companyName: formState.companyName,
-        website: formState.website,
-        region: "TR",
-        serviceInterest: formState.serviceInterest,
-        message: formState.message,
-      } : {
-        name: formState.name,
-        surname: formState.surname,
-        email: formState.email,
-        phone: formState.phone,
-        country: formState.country,
-        instagram: formState.instagram,
-        tiktok: formState.tiktok,
-        youtube: formState.youtube,
-        message: formState.message,
-      })
+      ...(formType === "brand"
+        ? {
+            name: formState.name,
+            email: formState.email,
+            companyName: formState.companyName,
+            website: formState.website,
+            region: "TR",
+            serviceInterest: formState.serviceInterest,
+            message: formState.message,
+          }
+        : formType === "creator"
+          ? {
+              name: formState.name,
+              surname: formState.surname,
+              email: formState.email,
+              phone: formState.phone,
+              country: formState.country,
+              instagram: formState.instagram,
+              tiktok: formState.tiktok,
+              youtube: formState.youtube,
+              message: formState.message,
+            }
+          : {
+              name: formState.name,
+              surname: formState.surname,
+              phone: formState.phone,
+              country: formState.country,
+              marketplaceEmail: formState.marketplaceEmail,
+              contactEmail: formState.contactEmail,
+              instagram: formState.instagram,
+              tiktok: formState.tiktok,
+              youtube: formState.youtube,
+              message: formState.message,
+            })
     }
 
     try {
@@ -159,22 +225,7 @@ export default function ContactClientPage() {
       }
 
       setSubmitSuccess("Başvurunuz başarıyla alındı! Ekibimiz en kısa sürede sizinle iletişime geçecektir.")
-      // Reset state
-      setFormState({
-        name: "",
-        surname: "",
-        email: "",
-        phone: "",
-        companyName: "",
-        website: "",
-        serviceInterest: "",
-        instagram: "",
-        tiktok: "",
-        youtube: "",
-        country: "Türkiye",
-        message: "",
-        botfield: "",
-      })
+      setFormState(createInitialFormState())
     } catch (err: unknown) {
       if (err instanceof Error) {
         setSubmitError(err.message)
@@ -246,17 +297,14 @@ export default function ContactClientPage() {
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-br from-[#FB430A] to-[#FF6B00]" />
                 
                 {/* Dynamic Selector Buttons */}
-                <div className="grid grid-cols-2 gap-3 mb-8">
-                  {[
-                    { id: "brand", label: "Marka Başvurusu", desc: "Markalar ve Ajanslar İçin" },
-                    { id: "creator", label: "Creator Başvurusu", desc: "İçerik Üreticileri İçin" }
-                  ].map((type) => {
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                  {FORM_OPTIONS.map((type) => {
                     const isSelected = formType === type.id
                     return (
                       <button
                         key={type.id}
                         type="button"
-                        onClick={() => handleFormTypeChange(type.id as any)}
+                        onClick={() => handleFormTypeChange(type.id)}
                         className={`flex flex-col text-left p-4 rounded-2xl border transition-all duration-300 cursor-pointer ${
                           isSelected
                             ? "bg-white border-[#FB430A] shadow-[0_0_15px_rgba(254,148,23,0.15)]"
@@ -277,10 +325,20 @@ export default function ContactClientPage() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                  {MARKETPLACE_FORM_TYPES.has(formType) && (
+                    <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] px-5 py-4">
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#FB430A]">
+                        {FORM_OPTIONS.find((option) => option.id === formType)?.label} Affiliate Başvurusu
+                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-[#666666]">
+                        Affiliate sürecinizi başlatmak için bilgilerinizi paylaşın.
+                      </p>
+                    </div>
+                  )}
                   
                   {/* ── SHARED FIELDS: Name & Email ── */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {formType === "creator" ? (
+                    {formType !== "brand" ? (
                       <>
                         <div className="flex flex-col gap-2">
                           <label htmlFor="name-input" className={labelClass}>Ad</label>
@@ -319,19 +377,21 @@ export default function ContactClientPage() {
                       </div>
                     )}
 
-                    <div className="flex flex-col gap-2 sm:col-span-2">
-                      <label htmlFor="email-input" className={labelClass}>
-                        {formType === "brand" ? "Kurumsal E-posta Adresi" : "E-posta Adresi"}
-                      </label>
-                      <input 
-                        id="email-input"
-                        type="email" 
-                        required
-                        className={inputClass}
-                        value={formState.email}
-                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      />
-                    </div>
+                    {!MARKETPLACE_FORM_TYPES.has(formType) && (
+                      <div className="flex flex-col gap-2 sm:col-span-2">
+                        <label htmlFor="email-input" className={labelClass}>
+                          {formType === "brand" ? "Kurumsal E-posta Adresi" : "E-posta Adresi"}
+                        </label>
+                        <input
+                          id="email-input"
+                          type="email"
+                          required
+                          className={inputClass}
+                          value={formState.email}
+                          onChange={(e) => updateField("email", e.target.value)}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   {/* ── FOR BRANDS: Company & Website ── */}
@@ -364,7 +424,7 @@ export default function ContactClientPage() {
                   )}
 
                   {/* ── FOR CREATORS: Phone ── */}
-                  {formType === "creator" && (
+                  {formType !== "brand" && (
                     <div className="flex flex-col gap-2">
                       <label htmlFor="phone-input" className={labelClass}>Telefon / WhatsApp</label>
                       <input 
@@ -378,8 +438,50 @@ export default function ContactClientPage() {
                     </div>
                   )}
 
+                  {MARKETPLACE_FORM_TYPES.has(formType) && (
+                    <>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div className="flex flex-col gap-2">
+                          <label htmlFor="marketplace-email-input" className={labelClass}>
+                            {FORM_OPTIONS.find((option) => option.id === formType)?.label} Hesabı E-posta Adresi
+                          </label>
+                          <input
+                            id="marketplace-email-input"
+                            type="email"
+                            required
+                            className={inputClass}
+                            value={formState.marketplaceEmail}
+                            onChange={(e) => updateField("marketplaceEmail", e.target.value)}
+                          />
+                        </div>
+                        <div className="flex flex-col gap-2">
+                          <label htmlFor="contact-email-input" className={labelClass}>İletişim E-posta Adresi</label>
+                          <input
+                            id="contact-email-input"
+                            type="email"
+                            required
+                            className={inputClass}
+                            value={formState.contactEmail}
+                            onChange={(e) => updateField("contactEmail", e.target.value)}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <label htmlFor="country-input" className={labelClass}>Ülke</label>
+                        <input
+                          id="country-input"
+                          type="text"
+                          required
+                          className={inputClass}
+                          value={formState.country}
+                          onChange={(e) => updateField("country", e.target.value)}
+                        />
+                      </div>
+                    </>
+                  )}
+
                   {/* ── FOR CREATORS: Instagram, TikTok, YouTube Links ── */}
-                  {formType === "creator" && (
+                  {formType !== "brand" && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                       <div className="flex flex-col gap-2">
                         <label htmlFor="instagram-input" className={labelClass}>Instagram <span className="text-[#FB430A] text-[10px]">(Opsiyonel)</span></label>
@@ -492,7 +594,9 @@ export default function ContactClientPage() {
                         ? "Gönderiliyor..." 
                         : formType === "brand" 
                           ? "Marka Briefi Gönder" 
-                          : "İçerik Üreticisi Başvurusu Yap"
+                        : formType === "creator"
+                          ? "İçerik Üreticisi Başvurusu Yap"
+                          : `${FORM_OPTIONS.find((option) => option.id === formType)?.label} Başvurusu Yap`
                       }
                       {!isSubmitting && <span className="block transition-transform duration-300 group-hover:translate-x-1">→</span>}
                     </span>

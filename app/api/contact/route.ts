@@ -6,6 +6,7 @@ type Field = { key: string; label: string; required?: boolean }
 type FormMetadata = {
   name: string
   subject: string
+  accent: string
   replyToKey: "email" | "contactEmail"
   fields: Field[]
 }
@@ -41,6 +42,7 @@ const FORM_METADATA: Record<ContactFormType, FormMetadata> = {
   brand: {
     name: "Marka Başvurusu",
     subject: "Yeni Marka Başvurusu - imediaff Türkiye",
+    accent: "#FB430A",
     replyToKey: "email",
     fields: [
       { key: "name", label: "Ad Soyad", required: true },
@@ -55,24 +57,28 @@ const FORM_METADATA: Record<ContactFormType, FormMetadata> = {
   creator: {
     name: "Creator Başvurusu",
     subject: "Yeni Creator Başvurusu - imediaff Türkiye",
+    accent: "#7255B6",
     replyToKey: "email",
     fields: creatorFields,
   },
   trendyol: {
     name: "Trendyol Başvurusu",
     subject: "Yeni Trendyol Başvurusu - imediaff Türkiye",
+    accent: "#E78A18",
     replyToKey: "contactEmail",
     fields: marketplaceFields("Trendyol"),
   },
   hepsiburada: {
     name: "Hepsiburada Başvurusu",
     subject: "Yeni Hepsiburada Başvurusu - imediaff Türkiye",
+    accent: "#D75A4A",
     replyToKey: "contactEmail",
     fields: marketplaceFields("Hepsiburada"),
   },
   n11: {
     name: "N11 Başvurusu",
     subject: "Yeni N11 Başvurusu - imediaff Türkiye",
+    accent: "#9D4B91",
     replyToKey: "contactEmail",
     fields: marketplaceFields("N11"),
   },
@@ -97,6 +103,39 @@ const escapeHtml = (value: string) =>
     '"': "&quot;",
     "'": "&#39;",
   })[character] || character)
+
+const isSafeHttpUrl = (value: string) => {
+  try {
+    const url = new URL(value)
+    return url.protocol === "http:" || url.protocol === "https:"
+  } catch {
+    return false
+  }
+}
+
+const renderValue = (key: string, value: string, accent: string) => {
+  const escapedValue = escapeHtml(value)
+  const isEmail = ["email", "marketplaceEmail", "contactEmail"].includes(key)
+  const isLink = key === "website" || ["instagram", "tiktok", "youtube"].includes(key)
+
+  if (isEmail) {
+    return '<a href="mailto:' + escapedValue + '" style="color:' + accent + ';text-decoration:none;font-weight:600">' + escapedValue + "</a>"
+  }
+
+  if (isLink && isSafeHttpUrl(value)) {
+    return '<a href="' + escapedValue + '" style="color:' + accent + ';text-decoration:none;font-weight:600" target="_blank" rel="noreferrer">' + escapedValue + "</a>"
+  }
+
+  return escapedValue
+}
+
+const renderRows = (fields: Field[], values: Record<string, string>, accent: string) =>
+  fields.filter(({ key }) => values[key]).map(({ key, label }) =>
+    '<tr><td style="padding:14px 0;border-bottom:1px solid #ECEAE7">' +
+      '<div style="margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#77726C">' + escapeHtml(label) + "</div>" +
+      '<div style="font-size:15px;line-height:1.55;color:#1A1918;word-break:break-word">' + renderValue(key, values[key], accent) + "</div>" +
+    "</td></tr>"
+  ).join("")
 
 const errorResponse = (status: number, error: string) =>
   NextResponse.json({ success: false, error }, { status })
@@ -161,29 +200,54 @@ export async function POST(request: Request) {
     timeStyle: "short",
   })
 
-  const submittedFields = metadata.fields.filter(({ key }) => values[key])
-  const htmlRows = submittedFields.map(({ key, label }) => {
-    const value = escapeHtml(values[key])
-    const isEmail = ["email", "marketplaceEmail", "contactEmail"].includes(key)
-    const displayedValue = isEmail ? '<a href="mailto:' + value + '">' + value + "</a>" : value
-    return "<tr><th>" + escapeHtml(label) + "</th><td>" + displayedValue + "</td></tr>"
-  }).join("")
-  const textFields = submittedFields.map(({ key, label }) => label + ": " + values[key]).join("\\n")
+  const socialKeys = ["instagram", "tiktok", "youtube"]
+  const messageField = metadata.fields.find(({ key }) => key === "message")
+  const detailFields = metadata.fields.filter(({ key }) => key !== "message" && !socialKeys.includes(key))
+  const socialFields = metadata.fields.filter(({ key }) => socialKeys.includes(key))
+  const hasSocialFields = socialFields.some(({ key }) => values[key])
+  const message = values.message
+  const detailsRows = renderRows(detailFields, values, metadata.accent)
+  const socialRows = renderRows(socialFields, values, metadata.accent)
+  const textFields = metadata.fields
+    .filter(({ key }) => values[key])
+    .map(({ key, label }) => label + ": " + values[key])
+    .join("\n")
 
-  const html = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>' +
+  const socialSection = hasSocialFields
+    ? '<tr><td style="padding:28px 32px 0">' +
+        '<div style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:' + metadata.accent + '">Sosyal hesaplar</div>' +
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tbody>' + socialRows + "</tbody></table>" +
+      "</td></tr>"
+    : ""
+  const messageSection = message && messageField
+    ? '<tr><td style="padding:28px 32px 0">' +
+        '<div style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:' + metadata.accent + '">' + escapeHtml(messageField.label) + "</div>" +
+        '<div style="padding:16px 18px;border-left:3px solid ' + metadata.accent + ';background:#F7F6F4;color:#35322F;font-size:15px;line-height:1.65;white-space:pre-line">' + escapeHtml(message) + "</div>" +
+      "</td></tr>"
+    : ""
+
+  const html = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>' +
     escapeHtml(metadata.subject) +
-    '</title></head><body style="font-family:Arial,sans-serif;color:#111;line-height:1.5">' +
-    '<h1 style="font-size:20px">' + escapeHtml(metadata.name) + "</h1>" +
-    "<p>Form türü: <strong>" + escapeHtml(metadata.name) + "</strong></p>" +
-    '<table style="border-collapse:collapse;width:100%;max-width:640px"><tbody>' +
-    htmlRows +
-    "</tbody></table><p>Başvuru tarihi: " + escapeHtml(formattedDate) + "</p>" +
-    '<p style="color:#666">Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.</p>' +
+    '</title></head><body style="margin:0;padding:0;background:#F5F4F2;font-family:Arial,Helvetica,sans-serif;color:#1A1918">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background:#F5F4F2"><tbody><tr><td align="center" style="padding:32px 16px">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background:#FFFFFF;border:1px solid #E8E5E1;border-radius:16px;overflow:hidden">' +
+        '<tbody><tr><td style="height:5px;background:' + metadata.accent + ';font-size:0;line-height:0">&nbsp;</td></tr>' +
+        '<tr><td style="padding:30px 32px 26px;border-bottom:1px solid #ECEAE7">' +
+          '<div style="margin:0 0 14px"><span style="display:inline-block;padding:6px 9px;border-radius:999px;background:#F7F6F4;color:' + metadata.accent + ';font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">' + escapeHtml(metadata.name) + "</span></div>" +
+          '<div style="margin:0;color:#1A1918;font-size:25px;font-weight:700;line-height:1.25">Yeni başvuru alındı</div>' +
+          '<div style="margin:8px 0 0;color:#77726C;font-size:14px;line-height:1.55">imediaff Türkiye web sitesinden yeni başvuru</div>' +
+        "</td></tr>" +
+        '<tr><td style="padding:28px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tbody>' + detailsRows + "</tbody></table></td></tr>" +
+        socialSection + messageSection +
+        '<tr><td style="padding:28px 32px 30px"><div style="padding-top:18px;border-top:1px solid #ECEAE7;color:#85807A;font-size:12px;line-height:1.6">Başvuru tarihi: ' + escapeHtml(formattedDate) + '<br>Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.</div></td></tr>' +
+        "</tbody></table>" +
+      "</td></tr></tbody></table>" +
     "</body></html>"
 
-  const text = metadata.name + "\\nForm türü: " + metadata.name + "\\n\\n" +
-    textFields + "\\n\\nBaşvuru tarihi: " + formattedDate +
-    "\\n\\nBu başvuru imediaff Türkiye web sitesinden yapılmıştır."
+  const text = metadata.name + "\n" +
+    "imediaff Türkiye web sitesinden yeni başvuru\n\n" +
+    textFields + "\n\nBaşvuru tarihi: " + formattedDate +
+    "\nBu başvuru imediaff Türkiye web sitesinden yapılmıştır."
 
   try {
     const resend = new Resend(apiKey)

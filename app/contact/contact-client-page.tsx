@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import type { CSSProperties } from "react"
 import { motion } from "motion/react"
 import { useSearchParams } from "next/navigation"
 
@@ -40,44 +39,6 @@ const FORM_OPTIONS: { id: FormType; label: string; desc: string }[] = [
   { id: "hepsiburada", label: "Hepsiburada", desc: "Affiliate Başvurusu" },
   { id: "n11", label: "N11", desc: "Affiliate Başvurusu" },
 ]
-
-const FORM_ACCENTS: Record<FormType, { color: string; soft: string; label: string; detail: string; button: string }> = {
-  brand: {
-    color: "#FB430A",
-    soft: "rgba(251, 67, 10, 0.12)",
-    label: "Markalar için",
-    detail: "Stratejik iş birliği briefi",
-    button: "linear-gradient(135deg, #FB430A 0%, #FF6B00 100%)",
-  },
-  creator: {
-    color: "#7255B6",
-    soft: "rgba(114, 85, 182, 0.12)",
-    label: "Creator ağı",
-    detail: "İçerik üreticisi başvurusu",
-    button: "linear-gradient(135deg, #7255B6 0%, #8B6DC4 100%)",
-  },
-  trendyol: {
-    color: "#E78A18",
-    soft: "rgba(231, 138, 24, 0.13)",
-    label: "Trendyol affiliate",
-    detail: "Performans ortaklığı başvurusu",
-    button: "linear-gradient(135deg, #E78A18 0%, #F3A334 100%)",
-  },
-  hepsiburada: {
-    color: "#D75A4A",
-    soft: "rgba(215, 90, 74, 0.12)",
-    label: "Hepsiburada affiliate",
-    detail: "Performans ortaklığı başvurusu",
-    button: "linear-gradient(135deg, #D75A4A 0%, #E77968 100%)",
-  },
-  n11: {
-    color: "#9D4B91",
-    soft: "rgba(157, 75, 145, 0.12)",
-    label: "N11 affiliate",
-    detail: "Performans ortaklığı başvurusu",
-    button: "linear-gradient(135deg, #9D4B91 0%, #B366A7 100%)",
-  },
-}
 
 const MARKETPLACE_FORM_TYPES = new Set<FormType>(["trendyol", "hepsiburada", "n11"])
 
@@ -276,14 +237,9 @@ export default function ContactClientPage() {
     }
   }
 
-  const inputClass = "w-full rounded-xl border border-[#E7E5E4] bg-[#FCFCFB] px-4 py-3.5 font-sans text-base text-[#111111] shadow-sm transition-colors placeholder:text-[#A3A3A3] focus:border-[var(--form-accent)] focus:outline-none focus:ring-4 focus:ring-[var(--form-accent-soft)]"
-  const selectClass = "w-full cursor-pointer appearance-none rounded-xl border border-[#E7E5E4] bg-[#FCFCFB] px-4 py-3.5 font-sans text-base text-[#111111] shadow-sm transition-colors focus:border-[var(--form-accent)] focus:outline-none focus:ring-4 focus:ring-[var(--form-accent-soft)]"
-  const labelClass = "font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B6B6B]"
-  const formAccent = FORM_ACCENTS[formType]
-  const formStyle = {
-    "--form-accent": formAccent.color,
-    "--form-accent-soft": formAccent.soft,
-  } as CSSProperties
+  const inputClass = "bg-transparent border-b border-[#E5E5E5] px-2 py-4 text-[#111111] font-sans text-lg focus:outline-none focus:border-[#FB430A] transition-colors w-full"
+  const selectClass = "bg-white/50 border-b border-[#E5E5E5] px-2 py-4 text-[#111111] font-sans text-lg focus:outline-none focus:border-[#FB430A] transition-colors appearance-none cursor-pointer w-full"
+  const labelClass = "font-mono text-xs uppercase tracking-widest text-[#666666] ml-2"
 
   return (
     <main className="min-h-screen bg-white text-[#111111]">
@@ -336,43 +292,31 @@ export default function ContactClientPage() {
 
             {/* Right: Form */}
             <motion.div {...fadeUp(0.15)} className="w-full max-w-2xl mx-auto xl:ml-auto" id="native-contact-form">
-              <div
-                className="relative overflow-hidden rounded-[2rem] border border-[#E7E5E4] bg-[#FEFEFD] p-6 shadow-[0_20px_60px_rgba(17,17,17,0.07)] md:rounded-[2.25rem] md:p-10"
-                style={formStyle}
-              >
-                <div className="absolute inset-x-0 top-0 h-1.5" style={{ background: formAccent.button }} />
+              <div className="bg-white border border-[#E5E5E5] rounded-[2rem] p-8 md:p-12 backdrop-blur-md relative overflow-hidden">
+                {/* Subtle gradient accent on top edge */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-br from-[#FB430A] to-[#FF6B00]" />
                 
-                <div className="mb-6 flex items-center justify-between gap-4 pt-1">
-                  <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: formAccent.color }}>
-                      {formAccent.label}
-                    </p>
-                    <p className="mt-1 text-sm text-[#777777]">{formAccent.detail}</p>
-                  </div>
-                  <span className="hidden h-2.5 w-2.5 shrink-0 rounded-full sm:block" style={{ backgroundColor: formAccent.color, boxShadow: `0 0 0 5px ${formAccent.soft}` }} />
-                </div>
-
                 {/* Dynamic Selector Buttons */}
-                <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                   {FORM_OPTIONS.map((type) => {
                     const isSelected = formType === type.id
-                    const accent = FORM_ACCENTS[type.id]
                     return (
                       <button
                         key={type.id}
                         type="button"
                         onClick={() => handleFormTypeChange(type.id)}
-                        style={isSelected ? { borderColor: accent.color, backgroundColor: accent.soft, boxShadow: `0 8px 22px ${accent.soft}` } : undefined}
-                        className={`flex cursor-pointer flex-col rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#CFCFCF] hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--form-accent-soft)] ${
+                        className={`flex flex-col text-left p-4 rounded-2xl border transition-all duration-300 cursor-pointer ${
                           isSelected
-                            ? "border-transparent"
-                            : "border-[#E7E5E4] bg-[#FAFAFA]"
+                            ? "bg-white border-[#FB430A] shadow-[0_0_15px_rgba(254,148,23,0.15)]"
+                            : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-white hover:border-[#E5E5E5]"
                         }`}
                       >
-                        <span className="mb-1 font-mono text-xs font-bold uppercase tracking-[0.12em]" style={{ color: isSelected ? accent.color : "#555555" }}>
+                        <span className={`font-mono text-xs uppercase tracking-wider font-bold mb-1 ${
+                          isSelected ? "text-[#FB430A]" : "text-[#666666]"
+                        }`}>
                           {type.label}
                         </span>
-                        <span className="font-sans text-[11px] leading-tight text-[#888888]">
+                        <span className="text-[10px] text-[#888888] font-sans leading-tight">
                           {type.desc}
                         </span>
                       </button>
@@ -380,10 +324,10 @@ export default function ContactClientPage() {
                   })}
                 </div>
 
-                <form onSubmit={handleSubmit} className="flex flex-col gap-7">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                   {MARKETPLACE_FORM_TYPES.has(formType) && (
-                    <div className="rounded-2xl border px-5 py-4" style={{ borderColor: formAccent.soft, backgroundColor: formAccent.soft }}>
-                      <p className="font-mono text-xs font-bold uppercase tracking-[0.12em]" style={{ color: formAccent.color }}>
+                    <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] px-5 py-4">
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#FB430A]">
                         {FORM_OPTIONS.find((option) => option.id === formType)?.label} Affiliate Başvurusu
                       </p>
                       <p className="mt-1 text-sm leading-relaxed text-[#666666]">
@@ -442,7 +386,7 @@ export default function ContactClientPage() {
                           id="email-input"
                           type="email"
                           required
-                          className={inputClass}
+                          className={`${inputClass} placeholder:text-[#888888]`}
                           value={formState.email}
                           onChange={(e) => updateField("email", e.target.value)}
                         />
@@ -528,7 +472,7 @@ export default function ContactClientPage() {
                           id="country-input"
                           type="text"
                           required
-                          className={inputClass}
+                          className={`${inputClass} placeholder:text-[#888888]`}
                           value={formState.country}
                           onChange={(e) => updateField("country", e.target.value)}
                         />
@@ -545,7 +489,7 @@ export default function ContactClientPage() {
                           id="instagram-input"
                           type="text" 
                           placeholder="@kullaniciadi"
-                          className={inputClass}
+                          className={`${inputClass} placeholder:text-[#888888]`}
                           value={formState.instagram}
                           onChange={(e) => setFormState({ ...formState, instagram: e.target.value })}
                         />
@@ -609,7 +553,7 @@ export default function ContactClientPage() {
                       id="message-input"
                       rows={4}
                       required={formType === "brand"}
-                      className="min-h-32 w-full resize-y rounded-xl border border-[#E7E5E4] bg-[#FCFCFB] px-4 py-3.5 font-sans text-base text-[#111111] shadow-sm transition-colors placeholder:text-[#A3A3A3] focus:border-[var(--form-accent)] focus:outline-none focus:ring-4 focus:ring-[var(--form-accent-soft)]"
+                      className="bg-transparent border-b border-[#E5E5E5] px-2 py-4 text-[#111111] font-sans text-lg focus:outline-none focus:border-[#FB430A] transition-colors resize-none"
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     />
@@ -628,13 +572,13 @@ export default function ContactClientPage() {
                   </div>
 
                   {submitSuccess && (
-                    <div className="rounded-2xl border border-[#86C99C] bg-[#F1FAF3] p-4 font-sans text-sm leading-relaxed text-[#18743A] shadow-sm transition-all" role="status">
+                    <div className="bg-[#4ADE80]/10 border border-[#4ADE80]/20 text-[#16A34A] p-4 rounded-2xl font-sans text-sm leading-relaxed transition-all">
                       {submitSuccess}
                     </div>
                   )}
 
                   {submitError && (
-                    <div className="rounded-2xl border border-[#F0B4AF] bg-[#FFF4F3] p-4 font-sans text-sm leading-relaxed text-[#B7352C] shadow-sm transition-all" role="alert">
+                    <div className="bg-[#DC2626]/10 border border-[#DC2626]/20 text-[#DC2626] p-4 rounded-2xl font-sans text-sm leading-relaxed transition-all">
                       {submitError}
                     </div>
                   )}
@@ -642,9 +586,9 @@ export default function ContactClientPage() {
                   <button 
                     type="submit"
                     disabled={isSubmitting}
-                    className="group relative mt-2 inline-flex min-h-14 items-center justify-center overflow-hidden rounded-full px-8 py-4 font-mono text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_12px_24px_rgba(17,17,17,0.12)] transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_28px_rgba(17,17,17,0.16)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-[0_12px_24px_rgba(17,17,17,0.12)]"
+                    className="group relative mt-4 inline-flex items-center justify-center overflow-hidden rounded-full px-8 py-5 font-mono text-sm font-bold uppercase tracking-widest text-[#111111] transition-transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 cursor-pointer"
                   >
-                    <span className="absolute inset-0" style={{ background: formAccent.button }} />
+                    <span className="absolute inset-0 bg-gradient-to-br from-[#FB430A] to-[#FF6B00]" />
                     <span className="relative z-10 flex items-center gap-3">
                       {isSubmitting 
                         ? "Gönderiliyor..." 

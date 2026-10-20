@@ -88,12 +88,18 @@ export default function SiteFooter() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const, delay: 0.5 }}
           className="md:col-span-2"
         >
-          <div className="flex items-center h-8">
+          <a
+            href="https://www.imediaffglobal.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="iMediaff Global"
+            className="inline-flex items-center h-8 hover:opacity-80 transition-opacity"
+          >
             <img src="/logo-global.png" alt="iMediaff Global" className="h-full w-auto object-contain" />
-          </div>
+          </a>
           <div className="mt-6">
             <a 
-              href="https://imediaff-global.vercel.app/" 
+              href="https://www.imediaffglobal.com/" 
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label="iMediaff Global sitesini yeni sekmede aç"

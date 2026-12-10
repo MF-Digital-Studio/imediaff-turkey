@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import Link from "next/link"
+import { CONSENT_CHANGE_EVENT, CONSENT_OPEN_EVENT } from "@/lib/consent"
 
 interface ToggleProps {
   checked: boolean
@@ -106,21 +107,41 @@ export default function CookieConsent() {
     }
   }, [isOpen, showPreferences])
 
+  // Lets the footer reopen the banner so a choice can be changed or withdrawn.
+  useEffect(() => {
+    const open = () => {
+      try {
+        const prefs = JSON.parse(localStorage.getItem("cookie-preferences-tr") ?? "{}")
+        setAnalytics(!!prefs.analytics)
+        setMarketing(!!prefs.marketing)
+      } catch (e) {
+        console.error("Failed to parse cookie preferences", e)
+      }
+      setShowPreferences(true)
+      setIsOpen(true)
+    }
+    window.addEventListener(CONSENT_OPEN_EVENT, open)
+    return () => window.removeEventListener(CONSENT_OPEN_EVENT, open)
+  }, [])
+
   const handleAccept = () => {
     localStorage.setItem("cookie-consent-tr", "accepted")
     localStorage.setItem("cookie-preferences-tr", JSON.stringify({ essential: true, analytics: true, marketing: true }))
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT))
     setIsOpen(false)
   }
 
   const handleReject = () => {
     localStorage.setItem("cookie-consent-tr", "rejected")
     localStorage.setItem("cookie-preferences-tr", JSON.stringify({ essential: true, analytics: false, marketing: false }))
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT))
     setIsOpen(false)
   }
 
   const handleSavePreferences = () => {
     localStorage.setItem("cookie-consent-tr", "custom")
     localStorage.setItem("cookie-preferences-tr", JSON.stringify({ essential: true, analytics, marketing }))
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT))
     setIsOpen(false)
   }
 

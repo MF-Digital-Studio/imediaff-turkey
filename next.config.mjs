@@ -9,6 +9,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // One canonical host. /api is excluded so form submissions are never redirected.
+      {
+        source: '/:path((?!api/).*)',
+        has: [{ type: 'host', value: 'www.imediaff.com' }],
+        destination: 'https://imediaff.com/:path',
+        permanent: true,
+      },
       {
         source: '/case-studies',
         destination: '/events',

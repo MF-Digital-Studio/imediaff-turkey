@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { motion } from "motion/react"
+import { CONSENT_OPEN_EVENT } from "@/lib/consent"
 
 const FOOTER_LINKS = {
   "Keşfet": [
@@ -127,6 +128,7 @@ export default function SiteFooter() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-[#888888]">© {new Date().getFullYear()} iMediaff. Tüm hakları saklıdır.</p>
           <div className="flex items-center gap-6">
             <Link href="/kvkk" className="font-mono text-[10px] uppercase tracking-widest text-[#888888] hover:text-[#111111] transition-colors">KVKK</Link>
+            <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))} className="font-mono text-[10px] uppercase tracking-widest text-[#888888] hover:text-[#111111] transition-colors cursor-pointer">Çerez Tercihleri</button>
             <Link href="#" className="font-mono text-[10px] uppercase tracking-widest text-[#888888] hover:text-[#111111] transition-colors">Gizlilik Politikası</Link>
             <a href="https://www.mfdigitalstudio.com" target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-[10px] uppercase tracking-widest text-[#888888] hover:text-[#111111] transition-colors">Desıgned by MF Dıgıtal Studıo</a>
           </div>

@@ -6,6 +6,8 @@ import SiteNav from "@/components/site-nav"
 import SiteFooter from "@/components/site-footer"
 import LenisProvider from "@/components/providers/LenisProvider"
 import CookieConsent from "@/components/cookie-consent"
+import GoogleAnalytics from "@/components/google-analytics"
+import { SITE_URL } from "@/lib/seo"
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -19,10 +21,13 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // "./" resolves to each page's own path.
+  alternates: { canonical: "./" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   title: "iMediaff Türkiye | Influencer & Affiliate Pazarlama Ajansı",
   description:
     "iMediaff Türkiye, markalar ve içerik üreticilerini influencer ve affiliate iş birlikleriyle buluşturur.",
-  generator: "v0.app",
   openGraph: {
     title: "iMediaff Türkiye | Influencer & Affiliate Pazarlama Ajansı",
     description:
@@ -55,6 +60,7 @@ export default function RootLayout({
           <SiteFooter />
           <CookieConsent />
           {process.env.NODE_ENV === "production" && <Analytics />}
+          {process.env.NODE_ENV === "production" && <GoogleAnalytics />}
         </LenisProvider>
       </body>
     </html>

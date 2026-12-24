@@ -10,6 +10,7 @@ import {
   Trophy,
   Award
 } from "lucide-react"
+import TikTokShopSection from "@/components/affiliate/tiktok-shop-section"
 
 // ── Fade-in variant ──
 const fadeUp = (delay = 0) => ({
@@ -55,6 +56,18 @@ const PARTNER_PROGRAMS = [
     desc: "iMediaff Türkiye, N11 affiliate programı kapsamında içerik üreticilerine özel kupon kodları, kategori bazlı komisyon avantajları ve operasyonel rehberlik sunar.",
     subDesc: "Kupon, kampanya ve özel gün aktivasyonlarıyla kitlenize en uygun fırsatları sunarken, performansa dayalı kazanç modelinizi güçlendirin.",
     features: ["Kupon & kampanya desteği", "Özel komisyon modelleri", "Performans raporlama", "Hızlı onay"],
+  },
+  {
+    id: "tiktok-shop",
+    badge: "Başvurular Açık",
+    badgeBg: "bg-white text-[#FE2C55]",
+    cardBg: "bg-[#0B0B0C]",
+    title: "TikTok Shop Affiliate Programı",
+    logoSrc: "",
+    invertLogo: false,
+    desc: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. iMediaff Türkiye, TikTok Shop için içerik üreticisi başvurularını kabul etmeye başladı.",
+    subDesc: "TikTok Shop henüz Türkiye'de açık değil; katılım desteklenen pazarlara ve platform koşullarına bağlıdır.",
+    features: ["Alışveriş videoları", "LIVE Shopping", "Ürün bağlantısı ile komisyon", "Ajans yönlendirmesi"],
   },
 ]
 
@@ -113,7 +126,7 @@ export default function AffiliateProgramsClientPage() {
               / Partner Platformlarımız
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-balance">
-              Türkiye&apos;nin Öncü <br />
+              Öncü <br />
               <span className="text-[#FE9417]">
                 Affiliate Programları.
               </span>
@@ -130,13 +143,17 @@ export default function AffiliateProgramsClientPage() {
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                     <div className="flex items-center">
-                      <img
-                        src={program.logoSrc}
-                        alt={program.title}
-                        className={`h-7 md:h-8 w-auto object-contain ${
-                          program.invertLogo ? "brightness-0 invert" : ""
-                        }`}
-                      />
+                      {program.logoSrc ? (
+                        <img
+                          src={program.logoSrc}
+                          alt={program.title}
+                          className={`h-7 md:h-8 w-auto object-contain ${
+                            program.invertLogo ? "brightness-0 invert" : ""
+                          }`}
+                        />
+                      ) : (
+                        <span className="text-2xl md:text-3xl font-bold tracking-tight text-white">TikTok Shop</span>
+                      )}
                     </div>
                     <span className={`inline-flex ${program.badgeBg} px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] font-bold rounded-full shadow-sm`}>
                       {program.badge}
@@ -162,12 +179,20 @@ export default function AffiliateProgramsClientPage() {
                       </span>
                     ))}
                   </div>
+
+                  {program.id === "tiktok-shop" && (
+                    <a href="#tiktok-shop" className="mt-8 inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-[#111111] hover:bg-white/90">
+                      Detayları İncele
+                    </a>
+                  )}
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      <TikTokShopSection />
 
       {/* ── SECTION 3: HOW YOU EARN ── */}
       <section id="trendyol-programs" className="py-24 md:py-32 bg-[#FE9417] text-white relative overflow-hidden">

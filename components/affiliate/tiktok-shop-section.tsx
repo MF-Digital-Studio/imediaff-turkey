@@ -11,7 +11,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
 })
 
-const APPLY_HREF = "/contact?type=tiktok-shop"
+const APPLY_HREF = "/contact?type=tiktok-shop&role="
 
 const FORMATS = [
   {
@@ -118,12 +118,20 @@ export default function TikTokShopSection() {
                 </li>
               ))}
             </ul>
-            <Link
-              href={APPLY_HREF}
-              className="mt-10 inline-flex items-center justify-center rounded-full bg-[#FE2C55] px-8 py-4 font-bold text-white transition-all hover:scale-105"
-            >
-              Ön Başvuru Yap
-            </Link>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Link
+                href={`${APPLY_HREF}creator`}
+                className="inline-flex items-center justify-center rounded-full bg-[#FE2C55] px-8 py-4 font-bold text-white transition-all hover:scale-105"
+              >
+                Creator Ön Başvurusu
+              </Link>
+              <Link
+                href={`${APPLY_HREF}brand`}
+                className="inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-4 font-bold text-white transition-all hover:scale-105 hover:border-white"
+              >
+                Marka Ön Başvurusu
+              </Link>
+            </div>
           </motion.div>
 
           <motion.div {...fadeUp(0.1)}>

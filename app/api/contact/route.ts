@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 
-type ContactFormType = "brand" | "creator" | "trendyol" | "hepsiburada" | "n11" | "tiktok-shop"
+type ContactFormType = "brand" | "creator" | "trendyol" | "hepsiburada" | "n11"
 type Field = { key: string; label: string; required?: boolean }
 type FormMetadata = {
   name: string
@@ -11,7 +11,7 @@ type FormMetadata = {
   fields: Field[]
 }
 
-const FORM_TYPES: ContactFormType[] = ["brand", "creator", "trendyol", "hepsiburada", "n11", "tiktok-shop"]
+const FORM_TYPES: ContactFormType[] = ["brand", "creator", "trendyol", "hepsiburada", "n11"]
 
 const creatorFields: Field[] = [
   { key: "name", label: "Ad", required: true },
@@ -81,25 +81,6 @@ const FORM_METADATA: Record<ContactFormType, FormMetadata> = {
     accent: "#9D4B91",
     replyToKey: "contactEmail",
     fields: marketplaceFields("N11"),
-  },
-  "tiktok-shop": {
-    name: "TikTok Shop Ön Başvurusu",
-    subject: "Yeni TikTok Shop Başvurusu - imediaff Türkiye",
-    accent: "#FE2C55",
-    replyToKey: "email",
-    fields: [
-      { key: "name", label: "Ad", required: true },
-      { key: "surname", label: "Soyad", required: true },
-      { key: "email", label: "E-posta Adresi", required: true },
-      { key: "phone", label: "Telefon / WhatsApp", required: true },
-      { key: "country", label: "Ülke", required: true },
-      { key: "tiktokFollowers", label: "TikTok Takipçi Sayısı", required: true },
-      { key: "contentCategory", label: "İçerik Kategorisi", required: true },
-      { key: "tiktok", label: "TikTok", required: true },
-      { key: "instagram", label: "Instagram" },
-      { key: "youtube", label: "YouTube" },
-      { key: "message", label: "Eklemek İstedikleriniz" },
-    ],
   },
 }
 
@@ -191,7 +172,7 @@ export async function POST(request: Request) {
     }
   }
 
-  const emailKeys = metadata.replyToKey === "email"
+  const emailKeys = body.formType === "brand" || body.formType === "creator"
     ? ["email"]
     : ["marketplaceEmail", "contactEmail"]
 

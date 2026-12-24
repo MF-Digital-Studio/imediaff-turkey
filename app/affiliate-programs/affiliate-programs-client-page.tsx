@@ -65,7 +65,7 @@ const PARTNER_PROGRAMS = [
     title: "TikTok Shop Affiliate Programı",
     logoSrc: "",
     invertLogo: false,
-    desc: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. iMediaff Türkiye, TikTok Shop için içerik üreticisi ön başvurularını toplamaya başladı.",
+    desc: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. iMediaff Türkiye, TikTok Shop için marka ve içerik üreticisi ön başvurularını toplamaya başladı.",
     subDesc: "Türkiye'de açılış öncesi yerini al, ilk fırsatlardan haberdar olan creator'lar arasında ol.",
     features: ["Alışveriş videoları", "LIVE Shopping", "Ürün bağlantısı ile komisyon", "Ajans yönlendirmesi"],
   },

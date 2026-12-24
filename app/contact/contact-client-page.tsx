@@ -12,7 +12,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] as const },
 })
 
-type FormType = "brand" | "creator" | "trendyol" | "hepsiburada" | "n11"
+type FormType = "brand" | "creator" | "trendyol" | "hepsiburada" | "n11" | "tiktok-shop"
 
 type FormState = {
   name: string
@@ -24,6 +24,8 @@ type FormState = {
   serviceInterest: string
   instagram: string
   tiktok: string
+  tiktokFollowers: string
+  contentCategory: string
   youtube: string
   country: string
   marketplaceEmail: string
@@ -38,6 +40,23 @@ const FORM_OPTIONS: { id: FormType; label: string; desc: string }[] = [
   { id: "trendyol", label: "Trendyol", desc: "Affiliate Başvurusu" },
   { id: "hepsiburada", label: "Hepsiburada", desc: "Affiliate Başvurusu" },
   { id: "n11", label: "N11", desc: "Affiliate Başvurusu" },
+  { id: "tiktok-shop", label: "TikTok Shop", desc: "Creator Ön Başvurusu" },
+]
+
+const FOLLOWER_RANGES = ["1.000'den az", "1.000 - 10.000", "10.000 - 50.000", "50.000 - 100.000", "100.000 - 500.000", "500.000 ve üzeri"]
+
+const CONTENT_CATEGORIES = [
+  "Güzellik & Kişisel Bakım",
+  "Moda",
+  "Lifestyle",
+  "Ev & Yaşam",
+  "Yemek & Gastronomi",
+  "Anne, Çocuk & Aile",
+  "Spor & Sağlık",
+  "Teknoloji & Gaming",
+  "Mizah & Eğlence",
+  "Seyahat",
+  "Diğer",
 ]
 
 const MARKETPLACE_FORM_TYPES = new Set<FormType>(["trendyol", "hepsiburada", "n11"])
@@ -52,6 +71,8 @@ const createInitialFormState = (): FormState => ({
   serviceInterest: "",
   instagram: "",
   tiktok: "",
+  tiktokFollowers: "",
+  contentCategory: "",
   youtube: "",
   country: "Türkiye",
   marketplaceEmail: "",
@@ -145,7 +166,7 @@ export default function ContactClientPage() {
         setIsSubmitting(false)
         return
       }
-    } else if (formType === "creator") {
+    } else if (formType === "creator" || formType === "tiktok-shop") {
       if (!formState.name.trim() || !formState.surname.trim()) {
         setSubmitError("Lütfen adınızı ve soyadınızı girin.")
         setIsSubmitting(false)
@@ -153,6 +174,11 @@ export default function ContactClientPage() {
       }
       if (!formState.phone.trim()) {
         setSubmitError("Lütfen telefon numaranızı girin.")
+        setIsSubmitting(false)
+        return
+      }
+      if (formType === "tiktok-shop" && (!formState.tiktok.trim() || !formState.tiktokFollowers || !formState.contentCategory)) {
+        setSubmitError("Lütfen TikTok kullanıcı adınızı, takipçi sayınızı ve içerik kategorinizi girin.")
         setIsSubmitting(false)
         return
       }
@@ -183,7 +209,7 @@ export default function ContactClientPage() {
             serviceInterest: formState.serviceInterest,
             message: formState.message,
           }
-        : formType === "creator"
+        : formType === "creator" || formType === "tiktok-shop"
           ? {
               name: formState.name,
               surname: formState.surname,
@@ -194,6 +220,10 @@ export default function ContactClientPage() {
               tiktok: formState.tiktok,
               youtube: formState.youtube,
               message: formState.message,
+              ...(formType === "tiktok-shop" && {
+                tiktokFollowers: formState.tiktokFollowers,
+                contentCategory: formState.contentCategory,
+              }),
             }
           : {
               name: formState.name,
@@ -311,7 +341,7 @@ export default function ContactClientPage() {
                             : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-white hover:border-[#E5E5E5]"
                         }`}
                       >
-                        <span className={`font-mono text-xs uppercase tracking-wider font-bold mb-1 ${
+                        <span lang={type.id === "tiktok-shop" ? "en" : undefined} className={`font-mono text-xs uppercase tracking-wider font-bold mb-1 ${
                           isSelected ? "text-[#FB430A]" : "text-[#666666]"
                         }`}>
                           {type.label}
@@ -336,6 +366,17 @@ export default function ContactClientPage() {
                     </div>
                   )}
                   
+                  {formType === "tiktok-shop" && (
+                    <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] px-5 py-4">
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#FB430A]">
+                        <span lang="en">TikTok Shop</span> Ön Başvurusu
+                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-[#666666]">
+                        Açılış öncesi yerinizi alın. Hesabınızı inceleyip sizinle iletişime geçelim.
+                      </p>
+                    </div>
+                  )}
+
                   {/* ── SHARED FIELDS: Name & Email ── */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {formType !== "brand" ? (
@@ -480,6 +521,39 @@ export default function ContactClientPage() {
                     </>
                   )}
 
+                  {/* ── FOR TIKTOK SHOP: Followers & Category ── */}
+                  {formType === "tiktok-shop" && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                      <div className="flex flex-col gap-2">
+                        <label htmlFor="tiktok-followers-input" className={labelClass}><span lang="en">TikTok</span> Takipçi Sayısı</label>
+                        <select
+                          id="tiktok-followers-input"
+                          required
+                          className={selectClass}
+                          value={formState.tiktokFollowers}
+                          onChange={(e) => updateField("tiktokFollowers", e.target.value)}
+                        >
+                          <option value="" disabled>Seçiniz</option>
+                          {FOLLOWER_RANGES.map((range) => <option key={range} value={range}>{range}</option>)}
+                        </select>
+                      </div>
+
+                      <div className="flex flex-col gap-2">
+                        <label htmlFor="content-category-input" className={labelClass}>İçerik Kategorisi</label>
+                        <select
+                          id="content-category-input"
+                          required
+                          className={selectClass}
+                          value={formState.contentCategory}
+                          onChange={(e) => updateField("contentCategory", e.target.value)}
+                        >
+                          <option value="" disabled>Seçiniz</option>
+                          {CONTENT_CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+
                   {/* ── FOR CREATORS: Instagram, TikTok, YouTube Links ── */}
                   {formType !== "brand" && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -496,10 +570,11 @@ export default function ContactClientPage() {
                       </div>
 
                       <div className="flex flex-col gap-2">
-                        <label htmlFor="tiktok-input" className={labelClass}>TikTok <span className="text-[#FB430A] text-[10px]">(Opsiyonel)</span></label>
+                        <label htmlFor="tiktok-input" className={labelClass}><span lang="en">TikTok</span> <span className="text-[#FB430A] text-[10px]">{formType === "tiktok-shop" ? "(Zorunlu)" : "(Opsiyonel)"}</span></label>
                         <input 
                           id="tiktok-input"
                           type="text" 
+                          required={formType === "tiktok-shop"}
                           placeholder="@kullaniciadi"
                           className={inputClass}
                           value={formState.tiktok}
@@ -596,6 +671,8 @@ export default function ContactClientPage() {
                           ? "Marka Briefi Gönder" 
                         : formType === "creator"
                           ? "İçerik Üreticisi Başvurusu Yap"
+                        : formType === "tiktok-shop"
+                          ? "Ön Başvuru Yap"
                           : `${FORM_OPTIONS.find((option) => option.id === formType)?.label} Başvurusu Yap`
                       }
                       {!isSubmitting && <span className="block transition-transform duration-300 group-hover:translate-x-1">→</span>}

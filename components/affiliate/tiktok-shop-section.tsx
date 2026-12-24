@@ -11,8 +11,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
 })
 
-// Temporary target until the TikTok Shop option is added to the contact form.
-const APPLY_HREF = "/contact?type=creator"
+const APPLY_HREF = "/contact?type=tiktok-shop"
 
 const FORMATS = [
   {

@@ -59,14 +59,14 @@ const PARTNER_PROGRAMS = [
   },
   {
     id: "tiktok-shop",
-    badge: "Başvurular Açık",
+    badge: "Ön Başvurular Açık",
     badgeBg: "bg-white text-[#FE2C55]",
     cardBg: "bg-[#0B0B0C]",
     title: "TikTok Shop Affiliate Programı",
     logoSrc: "",
     invertLogo: false,
-    desc: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. iMediaff Türkiye, TikTok Shop için içerik üreticisi başvurularını kabul etmeye başladı.",
-    subDesc: "TikTok Shop henüz Türkiye'de açık değil; katılım desteklenen pazarlara ve platform koşullarına bağlıdır.",
+    desc: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. iMediaff Türkiye, TikTok Shop için içerik üreticisi ön başvurularını toplamaya başladı.",
+    subDesc: "Türkiye'de açılış öncesi yerini al, ilk fırsatlardan haberdar olan creator'lar arasında ol.",
     features: ["Alışveriş videoları", "LIVE Shopping", "Ürün bağlantısı ile komisyon", "Ajans yönlendirmesi"],
   },
 ]

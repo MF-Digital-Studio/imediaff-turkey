@@ -48,16 +48,16 @@ const SUPPORT = [
 
 const FAQS = [
   {
-    q: "TikTok Shop Türkiye'de açık mı?",
-    a: "Hayır, TikTok Shop şu anda Türkiye'de kullanıma açık değil. Ajans olarak başvuru kabul ediyoruz; katılım ve satış imkânı hedef pazara ve platformun uygunluk koşullarına bağlıdır.",
+    q: "Neden şimdi başvurmalıyım?",
+    a: "TikTok Shop Türkiye'de açılmadan önce ön başvuruları topluyoruz. Erken başvurarak hesabını ve içerik planını açılışa hazırlayabilirsin.",
   },
   {
-    q: "Başvurmak mağaza veya affiliate hesabı açılacağı anlamına gelir mi?",
-    a: "Hayır. Ajans başvurusu platform onayı yerine geçmez. Hesap onayı ve katılım kararı TikTok'un kendi koşullarına göre verilir.",
+    q: "Başvurduktan sonra ne olacak?",
+    a: "Ekibimiz başvurunu ve hesaplarını inceler, süreç ve sonraki adımlar hakkında seninle iletişime geçer.",
   },
   {
     q: "Kaç takipçim olmalı?",
-    a: "Takipçi ve yaş gibi koşullar pazara göre değişir ve TikTok tarafından güncellenebilir. Başvurunda hesabını inceleyip güncel koşullar hakkında bilgi veririz.",
+    a: "Takipçi ve yaş gibi koşulları TikTok belirler. Başvurunu bırak, hesabını inceleyip güncel koşullar hakkında bilgi verelim.",
   },
   {
     q: "Komisyon oranı ne kadar?",
@@ -79,7 +79,7 @@ export default function TikTokShopSection() {
             TikTok Shop, ürünlerin doğrudan TikTok içinde keşfedilip satın alınabildiği alışveriş altyapısıdır. İçerik üreticileri başka markaların ürünlerini videolarında ve canlı yayınlarında tanıtır, kendi ürününe veya stoğuna ihtiyaç duymadan satıştan komisyon kazanabilir.
           </p>
           <p className="mt-6 border-l-2 border-[#25F4EE] pl-4 text-sm leading-relaxed text-white/70">
-            TikTok Shop henüz Türkiye&apos;de kullanıma açık değil. Program yalnızca TikTok&apos;un desteklediği pazarlarda ve platform koşullarını karşılayan hesaplar için geçerlidir.
+            TikTok Shop Türkiye&apos;de açılmadan yerini al. Ön başvurunu şimdi bırak, açılış sürecinde ilk haberdar olanlardan ol.
           </p>
         </motion.div>
 
@@ -123,7 +123,7 @@ export default function TikTokShopSection() {
               href={APPLY_HREF}
               className="mt-10 inline-flex items-center justify-center rounded-full bg-[#FE2C55] px-8 py-4 font-bold text-white transition-all hover:scale-105"
             >
-              TikTok Shop Başvurusu
+              Ön Başvuru Yap
             </Link>
           </motion.div>
 

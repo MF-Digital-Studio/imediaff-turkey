@@ -24,6 +24,18 @@ const isValid = (field: FieldDef, value: string) => {
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`)
 
+// lang="en" keeps the Turkish dotted İ out of brand names when uppercased.
+const renderLabel = (label: string) =>
+  escapeHtml(label).replace(/TikTok|Instagram/g, '<span lang="en">$&</span>')
+
+const renderValue = (field: FieldDef, value: string) => {
+  const escaped = escapeHtml(value)
+  const link = `style="color:${ACCENT};text-decoration:none;font-weight:600"`
+  if (field.type === "email") return `<a href="mailto:${escaped}" ${link}>${escaped}</a>`
+  if (/^https?:\/\//i.test(value)) return `<a href="${escaped}" ${link} target="_blank" rel="noreferrer">${escaped}</a>`
+  return escaped
+}
+
 const errorResponse = (status: number, error: string) =>
   NextResponse.json({ success: false, error }, { status })
 
@@ -58,6 +70,7 @@ export async function POST(request: Request) {
       title: section.title,
       rows: section.fields
         .map((field) => ({
+          field,
           label: field.label,
           value: field.type === "date" ? valueOf(field).split("-").reverse().join(".") : valueOf(field),
         }))
@@ -67,19 +80,46 @@ export async function POST(request: Request) {
 
   const date = new Date().toLocaleString("tr-TR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Istanbul" })
 
-  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHtml(def.subject)}</title></head>
-<body style="margin:0;padding:0;background:#F5F4F2;font-family:Arial,Helvetica,sans-serif;color:#1A1918">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background:#FFFFFF;border:1px solid #E8E5E1;border-radius:16px;overflow:hidden"><tbody>
-<tr><td style="height:5px;background:${ACCENT};font-size:0;line-height:0">&nbsp;</td></tr>
-<tr><td style="padding:30px 32px 26px;border-bottom:1px solid #ECEAE7">
-<div style="font-size:11px;font-weight:700;letter-spacing:1.2px;color:${ACCENT}">${escapeHtml(def.title)}</div>
-<div style="margin-top:12px;font-size:25px;font-weight:700;line-height:1.25">Yeni başvuru alındı</div>
-<div style="margin-top:8px;color:#77726C;font-size:14px">imediaff Türkiye web sitesinden yeni başvuru</div></td></tr>
-${sections.map((section) => `<tr><td style="padding:24px 32px 0">${section.title ? `<div style="font-size:16px;font-weight:700;color:${ACCENT}">${escapeHtml(section.title)}</div>` : ""}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tbody>${section.rows.map((row) => `<tr><td style="padding:12px 0;border-bottom:1px solid #ECEAE7"><div style="font-size:11px;font-weight:700;color:#77726C">${escapeHtml(row.label)}</div><div style="margin-top:4px;font-size:15px;line-height:1.55;word-break:break-word;white-space:pre-line">${escapeHtml(row.value)}</div></td></tr>`).join("")}</tbody></table></td></tr>`).join("\n")}
-<tr><td style="padding:28px 32px 30px;color:#85807A;font-size:12px;line-height:1.6">Başvuru tarihi: ${escapeHtml(date)}<br>Bu iletiyi yanıtlarsan yanıt başvuru sahibine gider.</td></tr>
-</tbody></table></td></tr></tbody></table></body></html>`
+  // Same template as the other application emails (app/api/contact); only the accent differs.
+  const heading = (title: string) =>
+    `<div style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:${ACCENT}">${renderLabel(title)}</div>`
+
+  const sectionsHtml = sections.map((section) => {
+    const rows = section.rows.filter((row) => row.field.name !== "message")
+    const message = section.rows.find((row) => row.field.name === "message")
+    const rowsHtml = rows.map((row) =>
+      '<tr><td style="padding:14px 0;border-bottom:1px solid #ECEAE7">' +
+        '<div style="margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#77726C">' + renderLabel(row.label) + "</div>" +
+        '<div style="font-size:15px;line-height:1.55;color:#1A1918;word-break:break-word">' + renderValue(row.field, row.value) + "</div>" +
+      "</td></tr>"
+    ).join("")
+
+    return (rows.length
+      ? '<tr><td style="padding:28px 32px 0">' + (section.title ? heading(section.title) : "") +
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tbody>' + rowsHtml + "</tbody></table></td></tr>"
+      : "") +
+      (message
+        ? '<tr><td style="padding:28px 32px 0">' + heading(message.label) +
+            '<div style="padding:16px 18px;border-left:3px solid ' + ACCENT + ';background:#F7F6F4;color:#35322F;font-size:15px;line-height:1.65;white-space:pre-line">' + escapeHtml(message.value) + "</div></td></tr>"
+        : "")
+  }).join("")
+
+  const html = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>' +
+    escapeHtml(def.subject) +
+    '</title></head><body style="margin:0;padding:0;background:#F5F4F2;font-family:Arial,Helvetica,sans-serif;color:#1A1918">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background:#F5F4F2"><tbody><tr><td align="center" style="padding:32px 16px">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background:#FFFFFF;border:1px solid #E8E5E1;border-radius:16px;overflow:hidden">' +
+        '<tbody><tr><td style="height:5px;background:' + ACCENT + ';font-size:0;line-height:0">&nbsp;</td></tr>' +
+        '<tr><td style="padding:30px 32px 26px;border-bottom:1px solid #ECEAE7">' +
+          '<div style="margin:0 0 14px"><span style="display:inline-block;padding:6px 9px;border-radius:999px;background:#F7F6F4;color:' + ACCENT + ';font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">' + renderLabel(def.title) + "</span></div>" +
+          '<div style="margin:0;color:#1A1918;font-size:25px;font-weight:700;line-height:1.25">Yeni başvuru alındı</div>' +
+          '<div style="margin:8px 0 0;color:#77726C;font-size:14px;line-height:1.55">imediaff Türkiye web sitesinden yeni başvuru</div>' +
+        "</td></tr>" +
+        sectionsHtml +
+        '<tr><td style="padding:28px 32px 30px"><div style="padding-top:18px;border-top:1px solid #ECEAE7;color:#85807A;font-size:12px;line-height:1.6">Başvuru tarihi: ' + escapeHtml(date) + '<br>Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.</div></td></tr>' +
+        "</tbody></table>" +
+      "</td></tr></tbody></table>" +
+    "</body></html>"
 
   const text = [
     def.title,

@@ -13,7 +13,7 @@ const fadeUp = (delay = 0) => ({
 
 interface Program {
   id: string
-  logoSrc: string
+  logoSrc?: string // without a logo file the name is shown as text
   logoAlt: string
   fallbackText: string
   badge: string
@@ -22,6 +22,9 @@ interface Program {
   bgColor: string
   accentColor: string
   invertLogo?: boolean
+  advantages?: string[]
+  href?: string
+  buttonClass?: string
 }
 
 const PROGRAMS: Program[] = [
@@ -61,6 +64,19 @@ const PROGRAMS: Program[] = [
     accentColor: "#E31E24",
     invertLogo: false,
   },
+  {
+    id: "tiktok-shop",
+    logoAlt: "TikTok Shop",
+    fallbackText: "TikTok Shop",
+    badge: "Ön Başvurular Açık",
+    title: "TikTok Shop Affiliate Programı",
+    description: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. Marka ve creator ön başvuruları açık.",
+    bgColor: "bg-[#0a0a0a]",
+    accentColor: "#FE2C55",
+    advantages: ["Alışveriş Videoları", "LIVE Shopping", "Satış Üzerinden Komisyon", "Ajans Yönlendirmesi"],
+    href: "/tiktok-shop",
+    buttonClass: "bg-[#FE2C55]",
+  },
 ]
 
 const ADVANTAGES = [
@@ -99,7 +115,7 @@ export default function AffiliatePreview() {
                 <div className="lg:col-span-7 lg:pr-10">
                   <div className="flex flex-wrap items-center gap-4 mb-8 md:mb-12">
                     <div className="h-16 md:h-20 flex items-center relative">
-                      {!hasError ? (
+                      {program.logoSrc && !hasError ? (
                         <img
                           src={program.logoSrc}
                           alt={program.logoAlt}
@@ -113,9 +129,11 @@ export default function AffiliatePreview() {
                           <div className="text-white font-bold text-3xl leading-none tracking-tight">
                             {program.fallbackText}
                           </div>
-                          <div className="text-white text-[12px] mt-1 opacity-90 font-semibold tracking-wider">
-                            × iMediaff
-                          </div>
+                          {program.logoSrc && (
+                            <div className="text-white text-[12px] mt-1 opacity-90 font-semibold tracking-wider">
+                              × iMediaff
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
@@ -138,7 +156,7 @@ export default function AffiliatePreview() {
                     Partnerlik Avantajları
                   </p>
                   <ul className="space-y-6 mb-12 text-white font-medium text-xl">
-                    {ADVANTAGES.map((adv) => (
+                    {(program.advantages ?? ADVANTAGES).map((adv) => (
                       <li key={adv} className="flex items-center gap-4">
                         <span
                           className="flex items-center justify-center shrink-0 w-7 h-7 rounded-full bg-white text-sm font-bold shadow-sm"
@@ -152,8 +170,8 @@ export default function AffiliatePreview() {
                   </ul>
 
                   <Link
-                    href="/affiliate-programs"
-                    className="group/btn inline-flex items-center justify-center w-full sm:w-auto rounded-full bg-[#111111] text-white font-bold hover:bg-white hover:text-[#111111] transition-all duration-300 px-10 py-5 text-sm uppercase tracking-widest hover:scale-105 active:scale-95 shadow-lg"
+                    href={program.href ?? "/affiliate-programs"}
+                    className={`group/btn inline-flex items-center justify-center w-full sm:w-auto rounded-full ${program.buttonClass ?? "bg-[#111111]"} text-white font-bold hover:bg-white hover:text-[#111111] transition-all duration-300 px-10 py-5 text-sm uppercase tracking-widest hover:scale-105 active:scale-95 shadow-lg`}
                   >
                     Programı İncele
                     <span className="transition-transform duration-300 group-hover/btn:translate-x-1.5 ml-3">→</span>

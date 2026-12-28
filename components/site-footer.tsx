@@ -2,9 +2,12 @@
 
 import Link from "next/link"
 import { motion } from "motion/react"
+import { ChevronDown } from "lucide-react"
 import { CONSENT_OPEN_EVENT } from "@/lib/consent"
 
-const FOOTER_LINKS = {
+type FooterItem = { label: string; href: string; children?: { label: string; href: string }[] }
+
+const FOOTER_LINKS: Record<string, FooterItem[]> = {
   "Keşfet": [
     { label: "Ana Sayfa", href: "/" },
     { label: "Hakkımızda", href: "/about" },
@@ -12,7 +15,14 @@ const FOOTER_LINKS = {
     { label: "Blog", href: "/blog" },
   ],
   "Hizmetler": [
-    { label: "Affiliate Pazarlama", href: "/contact" },
+    {
+      label: "Affiliate Pazarlama",
+      href: "/affiliate-programs",
+      children: [
+        { label: "Tüm Programlar", href: "/affiliate-programs" },
+        { label: "TikTok Shop", href: "/tiktok-shop" },
+      ],
+    },
     { label: "Influencer İş Birlikleri", href: "/contact" },
     { label: "Kampanya Yönetimi", href: "/contact" },
     { label: "Creator Danışmanlığı", href: "/contact" },
@@ -69,12 +79,30 @@ export default function SiteFooter() {
             <ul className="mt-6 flex flex-col gap-4">
               {items.map((item) => (
                 <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-[#666666] hover:text-[#111111] transition-colors font-sans"
-                  >
-                    {item.label}
-                  </Link>
+                  {item.children ? (
+                    <details className="group font-sans text-sm leading-6 text-[#666666]">
+                      <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 transition-colors hover:text-[#111111] [&::-webkit-details-marker]:hidden">
+                        {item.label}
+                        <ChevronDown aria-hidden className="h-4 w-4 transition-transform group-open:rotate-180" />
+                      </summary>
+                      <ul className="mt-3 flex flex-col gap-3 border-l border-[#E5E5E5] pl-4">
+                        {item.children.map((child) => (
+                          <li key={child.href}>
+                            <Link href={child.href} className="transition-colors hover:text-[#111111]">
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="text-sm text-[#666666] hover:text-[#111111] transition-colors font-sans"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

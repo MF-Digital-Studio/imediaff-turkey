@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "motion/react"
+import { TIKTOK_SHOP_CATEGORY } from "@/lib/tiktok-shop-posts"
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -11,8 +12,9 @@ const fadeUp = (delay = 0) => ({
 })
 
 export default function BlogDetailClientPage({ post, allPosts }: { post: any, allPosts: any[] }) {
-  // Get 3 related posts (excluding current)
-  const related = allPosts.filter(p => p.slug !== post.slug).slice(0, 3)
+  const isTikTokShop = post.category === TIKTOK_SHOP_CATEGORY
+  // Get 3 related posts (excluding current); TikTok Shop guides link to each other
+  const related = allPosts.filter(p => p.slug !== post.slug && (!isTikTokShop || p.category === post.category)).slice(0, 3)
 
   return (
     <main className="min-h-screen bg-white text-[#111111]">
@@ -33,7 +35,7 @@ export default function BlogDetailClientPage({ post, allPosts }: { post: any, al
         <div className="mx-auto max-w-[1600px] px-6 md:px-10 relative z-10 w-full">
            <motion.div {...fadeUp()} className="max-w-[1000px]">
              <div className="flex items-center gap-4 mb-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FB430A] font-bold">{post.category}</span>
+                <span lang={isTikTokShop ? "en" : undefined} className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FB430A] font-bold">{post.category}</span>
                 <span className="h-px w-5 bg-white/30" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">{post.date}</span>
                 <span className="h-px w-5 bg-white/30" />
@@ -60,12 +62,25 @@ export default function BlogDetailClientPage({ post, allPosts }: { post: any, al
              {...fadeUp(0.4)} 
              className="mt-20 pt-12 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center gap-6 justify-between"
            >
+              {isTikTokShop ? (
+                <>
+                  <Link href="/contact?type=tiktok-shop&role=creator" className="flex-1 w-full flex items-center justify-center rounded-full bg-[#111111] py-5 font-bold text-white transition-transform hover:scale-105">
+                    Creator Ön Başvurusu
+                  </Link>
+                  <Link href="/contact?type=tiktok-shop&role=brand" className="flex-1 w-full flex items-center justify-center rounded-full border border-[#111111] py-5 font-bold text-[#111111] transition-transform hover:scale-105">
+                    Marka Ön Başvurusu
+                  </Link>
+                </>
+              ) : (
+              <>
               <button className="flex-1 w-full flex items-center justify-center gap-3 rounded-full border border-[#E5E5E5] py-5 font-mono text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-[#FB430A] transition-colors">
                 Share this Insight
               </button>
               <Link href="/contact" className="flex-1 w-full flex items-center justify-center gap-3 rounded-full bg-gradient-to-br from-[#FB430A] to-[#FF6B00] py-5 font-mono text-xs font-bold uppercase tracking-widest text-[#111111] shadow-lg transition-transform hover:scale-105">
                 Start a Conversation
               </Link>
+              </>
+              )}
            </motion.div>
         </div>
       </section>
@@ -74,7 +89,7 @@ export default function BlogDetailClientPage({ post, allPosts }: { post: any, al
       <section className="bg-white text-black py-20 md:py-32 border-t border-gray-200">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
            <motion.div {...fadeUp()} className="mb-14">
-             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A] font-bold">/ Keep Reading</p>
+             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#FB430A] font-bold">{isTikTokShop ? "/ Diğer Rehberler" : "/ Keep Reading"}</p>
            </motion.div>
            
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -90,7 +105,7 @@ export default function BlogDetailClientPage({ post, allPosts }: { post: any, al
                          unoptimized 
                        />
                      </div>
-                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-3">{p.category}</span>
+                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-3" lang={isTikTokShop ? "en" : undefined}>{p.category}</span>
                      <h3 className="font-display text-2xl font-bold leading-[1.1] tracking-[-0.02em] group-hover:text-[#FB430A] transition-colors line-clamp-2">
                        {p.title}
                      </h3>

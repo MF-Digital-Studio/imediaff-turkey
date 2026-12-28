@@ -5,6 +5,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion, useScroll, useTransform } from "motion/react"
 import { BLOG_POSTS } from "@/lib/blog-data"
+import { TIKTOK_SHOP_POSTS } from "@/lib/tiktok-shop-posts"
+import PostCard from "@/components/blog/post-card"
 
 // ── Fade-in variant ───────────────────────────────────────────────────────
 const fadeUp = (delay = 0) => ({
@@ -89,6 +91,25 @@ export default function BlogClientPage() {
       </section>
 
 
+
+      {/* ── ROW 2: TikTok Shop guides ── */}
+      <section className="bg-white text-black py-20 md:py-32 border-b border-gray-200">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-10">
+          <motion.div {...fadeUp()} className="mb-14 flex flex-wrap items-center justify-between gap-6">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#666666] font-bold">/ <span lang="en">TikTok Shop</span> Rehberleri</p>
+            <Link href="/tiktok-shop" className="rounded-full border border-[#111111] px-6 py-3 text-sm font-bold transition-colors hover:bg-[#111111] hover:text-white">
+              TikTok Shop&apos;u Keşfet
+            </Link>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10">
+            {TIKTOK_SHOP_POSTS.map((post, i) => (
+              <motion.div key={post.slug} {...fadeUp(i * 0.1)}>
+                <PostCard post={post} />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ── ROW 3: Featured Post (Sunset Gradient) ────────────────────────────── */}
       {featurePost && (

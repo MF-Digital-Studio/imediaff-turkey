@@ -10,7 +10,6 @@ import {
   Trophy,
   Award
 } from "lucide-react"
-import TikTokShopSection from "@/components/affiliate/tiktok-shop-section"
 
 // ── Fade-in variant ──
 const fadeUp = (delay = 0) => ({
@@ -181,9 +180,9 @@ export default function AffiliateProgramsClientPage() {
                   </div>
 
                   {program.id === "tiktok-shop" && (
-                    <a href="#tiktok-shop" className="mt-8 inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-[#111111] hover:bg-white/90">
-                      Detayları İncele
-                    </a>
+                    <Link href="/tiktok-shop" className="mt-8 inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-[#111111] hover:bg-white/90">
+                      TikTok Shop'u Keşfet →
+                    </Link>
                   )}
                 </div>
               </motion.div>
@@ -191,8 +190,6 @@ export default function AffiliateProgramsClientPage() {
           </div>
         </div>
       </section>
-
-      <TikTokShopSection />
 
       {/* ── SECTION 3: HOW YOU EARN ── */}
       <section id="trendyol-programs" className="py-24 md:py-32 bg-[#FE9417] text-white relative overflow-hidden">

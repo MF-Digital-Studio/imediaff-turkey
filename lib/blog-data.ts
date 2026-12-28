@@ -1,3 +1,5 @@
+import { TIKTOK_SHOP_POSTS } from "./tiktok-shop-posts"
+
 export const BLOG_POSTS = [
   {
     slug: "icerik-ureticileri-icin-affiliate-ilk-adim",
@@ -217,5 +219,6 @@ export const BLOG_POSTS = [
 
 <p>Başarılı bir TikTok Ads kampanyası için reklam gibi görünmeyen, samimi, trend müzikler içeren ve ilk saniyelerden itibaren izleyiciyi eğlendiren video kurgularına odaklanmalısınız.</p>
 `
-  }
+  },
+  ...TIKTOK_SHOP_POSTS,
 ];

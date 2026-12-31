@@ -230,7 +230,7 @@ export default function TikTokShopClientPage() {
             </Link>
           </motion.div>
           <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
-            {posts.map((post, index) => (
+            {posts.slice(0, 6).map((post, index) => (
               <motion.div key={post.slug} {...fadeUp(index * 0.1)}>
                 <PostCard post={post} />
               </motion.div>

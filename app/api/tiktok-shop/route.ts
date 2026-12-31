@@ -53,7 +53,7 @@ export async function POST(request: Request) {
 
   const invalid = def.sections.flatMap((section) => section.fields).find((field) => !isValid(field, valueOf(field)))
   if (invalid) return errorResponse(400, `Şu alanı kontrol et: ${invalid.label}`)
-  if (def.requireNotice && body.notice !== "on") {
+  if (body.notice !== "on") {
     return errorResponse(400, "Devam etmek için aydınlatma metnini okuduğunu işaretle.")
   }
 
@@ -116,7 +116,7 @@ export async function POST(request: Request) {
           '<div style="margin:8px 0 0;color:#77726C;font-size:14px;line-height:1.55">imediaff Türkiye web sitesinden yeni başvuru</div>' +
         "</td></tr>" +
         sectionsHtml +
-        '<tr><td style="padding:28px 32px 30px"><div style="padding-top:18px;border-top:1px solid #ECEAE7;color:#85807A;font-size:12px;line-height:1.6">Başvuru tarihi: ' + escapeHtml(date) + '<br>Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.</div></td></tr>' +
+        '<tr><td style="padding:28px 32px 30px"><div style="padding-top:18px;border-top:1px solid #ECEAE7;color:#85807A;font-size:12px;line-height:1.6">Başvuru tarihi: ' + escapeHtml(date) + '<br>KVKK Aydınlatma Metni: Okundu olarak işaretlendi<br>Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.</div></td></tr>' +
         "</tbody></table>" +
       "</td></tr></tbody></table>" +
     "</body></html>"
@@ -126,6 +126,7 @@ export async function POST(request: Request) {
     ...sections.flatMap((section) => ["", ...(section.title ? [`# ${section.title}`] : []), ...section.rows.map((row) => `${row.label}: ${row.value}`)]),
     "",
     `Başvuru tarihi: ${date}`,
+    "KVKK Aydınlatma Metni: Okundu olarak işaretlendi",
   ].join("\n")
 
   try {

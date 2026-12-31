@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { motion } from "motion/react"
 import { useSearchParams } from "next/navigation"
 import TikTokShopForm from "@/components/contact/tiktok-shop-form"
+import NoticeCheckbox from "@/components/contact/notice-checkbox"
 
 // ── Fade-in variant ───────────────────────────────────────────────────────
 const fadeUp = (delay = 0) => ({
@@ -31,15 +32,16 @@ type FormState = {
   contactEmail: string
   message: string
   botfield: string
+  notice: boolean
 }
 
 const FORM_OPTIONS: { id: FormType; label: string; desc: string }[] = [
   { id: "brand", label: "Marka Başvurusu", desc: "Markalar ve Ajanslar İçin" },
   { id: "creator", label: "Creator Başvurusu", desc: "İçerik Üreticileri İçin" },
+  { id: "tiktok-shop", label: "TikTok Shop", desc: "Marka ve Creator Ön Başvurusu" },
   { id: "trendyol", label: "Trendyol", desc: "Affiliate Başvurusu" },
   { id: "hepsiburada", label: "Hepsiburada", desc: "Affiliate Başvurusu" },
   { id: "n11", label: "N11", desc: "Affiliate Başvurusu" },
-  { id: "tiktok-shop", label: "TikTok Shop", desc: "Marka ve Creator Ön Başvurusu" },
 ]
 
 const MARKETPLACE_FORM_TYPES = new Set<FormType>(["trendyol", "hepsiburada", "n11"])
@@ -60,6 +62,7 @@ const createInitialFormState = (): FormState => ({
   contactEmail: "",
   message: "",
   botfield: "",
+  notice: false,
 })
 
 const isFormType = (value: string | null): value is FormType =>
@@ -110,6 +113,7 @@ export default function ContactClientPage() {
 
   const handleFormTypeChange = (type: FormType) => {
     setFormType(type)
+    updateField("notice", false)
     setSubmitSuccess(null)
     setSubmitError(null)
     // Update URL query parameters seamlessly
@@ -175,6 +179,7 @@ export default function ContactClientPage() {
       formType,
       submittedAt: new Date().toISOString(),
       botfield: formState.botfield,
+      notice: formState.notice ? "on" : "",
       ...(formType === "brand"
         ? {
             name: formState.name,
@@ -575,6 +580,8 @@ export default function ContactClientPage() {
                       onChange={(e) => setFormState({ ...formState, botfield: e.target.value })}
                     />
                   </div>
+
+                  <NoticeCheckbox checked={formState.notice} onChange={(checked) => updateField("notice", checked)} />
 
                   {submitSuccess && (
                     <div className="bg-[#4ADE80]/10 border border-[#4ADE80]/20 text-[#16A34A] p-4 rounded-2xl font-sans text-sm leading-relaxed transition-all">

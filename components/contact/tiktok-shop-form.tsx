@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
+import NoticeCheckbox from "@/components/contact/notice-checkbox"
 import { formDefs, MULTI_SEPARATOR, type FieldDef, type TikTokRole } from "@/lib/tiktok-shop-form"
 
 const inputClass =
@@ -58,12 +58,6 @@ export default function TikTokShopForm({ initialRole }: { initialRole: TikTokRol
     }
   }
 
-  const noticeLink = (label: string) => (
-    <Link href="/tiktok-shop-aydinlatma" target="_blank" className="font-semibold text-[#111111] underline underline-offset-4 hover:text-[#FB430A]">
-      {label}
-    </Link>
-  )
-
   return (
     <div>
       <div className="mb-8 grid grid-cols-2 gap-2 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] p-1.5">
@@ -114,18 +108,7 @@ export default function TikTokShopForm({ initialRole }: { initialRole: TikTokRol
           </label>
         </div>
 
-        {def.requireNotice ? (
-          <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#666666]">
-            <input type="checkbox" name="notice" required className="mt-1 h-5 w-5 shrink-0 accent-[#FB430A]" />
-            <span>
-              {noticeLink("Aydınlatma metnini")} okudum. Bilgilerimin başvurumu değerlendirmek ve iş birliğini planlamak için işleneceğini biliyorum. *
-            </span>
-          </label>
-        ) : (
-          <p className="text-sm text-[#666666]">
-            Bilgilerinin nasıl işlendiğini {noticeLink("aydınlatma metninde")} okuyabilirsin.
-          </p>
-        )}
+        <NoticeCheckbox />
 
         {success && (
           <div role="status" className="rounded-2xl border border-[#4ADE80]/20 bg-[#4ADE80]/10 p-4 text-sm leading-relaxed text-[#16A34A]">

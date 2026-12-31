@@ -36,8 +36,6 @@ type FormDef = {
   intro: string
   subject: string
   sections: FormSection[]
-  /** Kapsamlı veri toplanan formda aydınlatma metninin okunduğu işaretlenir. */
-  requireNotice?: boolean
 }
 
 const email: FieldDef = {
@@ -267,7 +265,6 @@ export const formDefs: Record<TikTokRole, FormDef> = {
     title: "TikTok Shop Creator Ön Başvurusu",
     intro: "Kendini ve hesaplarını anlat.",
     subject: "Yeni TikTok Shop Creator Başvurusu - imediaff Türkiye",
-    requireNotice: true,
     sections: [
       {
         title: "Kişisel bilgiler",

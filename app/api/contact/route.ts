@@ -200,6 +200,9 @@ export async function POST(request: Request) {
     timeStyle: "short",
   })
 
+  // Recorded, never a reason to reject: a page opened before this field existed must still submit.
+  const notice = "KVKK Aydınlatma Metni: " + (body.notice === "on" ? "Okundu olarak işaretlendi" : "İşaret bilgisi yok")
+
   const socialKeys = ["instagram", "tiktok", "youtube"]
   const messageField = metadata.fields.find(({ key }) => key === "message")
   const detailFields = metadata.fields.filter(({ key }) => key !== "message" && !socialKeys.includes(key))
@@ -239,7 +242,7 @@ export async function POST(request: Request) {
         "</td></tr>" +
         '<tr><td style="padding:28px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tbody>' + detailsRows + "</tbody></table></td></tr>" +
         socialSection + messageSection +
-        '<tr><td style="padding:28px 32px 30px"><div style="padding-top:18px;border-top:1px solid #ECEAE7;color:#85807A;font-size:12px;line-height:1.6">Başvuru tarihi: ' + escapeHtml(formattedDate) + '<br>Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.</div></td></tr>' +
+        '<tr><td style="padding:28px 32px 30px"><div style="padding-top:18px;border-top:1px solid #ECEAE7;color:#85807A;font-size:12px;line-height:1.6">Başvuru tarihi: ' + escapeHtml(formattedDate) + '<br>' + notice + '<br>Bu başvuru imediaff Türkiye web sitesinden yapılmıştır.</div></td></tr>' +
         "</tbody></table>" +
       "</td></tr></tbody></table>" +
     "</body></html>"
@@ -247,6 +250,7 @@ export async function POST(request: Request) {
   const text = metadata.name + "\n" +
     "imediaff Türkiye web sitesinden yeni başvuru\n\n" +
     textFields + "\n\nBaşvuru tarihi: " + formattedDate +
+    "\n" + notice +
     "\nBu başvuru imediaff Türkiye web sitesinden yapılmıştır."
 
   try {

@@ -29,6 +29,19 @@ interface Program {
 
 const PROGRAMS: Program[] = [
   {
+    id: "tiktok-shop",
+    logoAlt: "TikTok Shop",
+    fallbackText: "TikTok Shop",
+    badge: "Ön Başvurular Açık",
+    title: "TikTok Shop Affiliate Programı",
+    description: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. Marka ve creator ön başvuruları açık.",
+    bgColor: "bg-[#0a0a0a]",
+    accentColor: "#FE2C55",
+    advantages: ["Alışveriş Videoları", "LIVE Shopping", "Satış Üzerinden Komisyon", "Ajans Yönlendirmesi"],
+    href: "/tiktok-shop",
+    buttonClass: "bg-[#FE2C55]",
+  },
+  {
     id: "trendyol",
     logoSrc: "/logos/trendyol-logo.png",
     logoAlt: "Trendyol",
@@ -63,19 +76,6 @@ const PROGRAMS: Program[] = [
     bgColor: "bg-[#E31E24]",
     accentColor: "#E31E24",
     invertLogo: false,
-  },
-  {
-    id: "tiktok-shop",
-    logoAlt: "TikTok Shop",
-    fallbackText: "TikTok Shop",
-    badge: "Ön Başvurular Açık",
-    title: "TikTok Shop Affiliate Programı",
-    description: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. Marka ve creator ön başvuruları açık.",
-    bgColor: "bg-[#0a0a0a]",
-    accentColor: "#FE2C55",
-    advantages: ["Alışveriş Videoları", "LIVE Shopping", "Satış Üzerinden Komisyon", "Ajans Yönlendirmesi"],
-    href: "/tiktok-shop",
-    buttonClass: "bg-[#FE2C55]",
   },
 ]
 

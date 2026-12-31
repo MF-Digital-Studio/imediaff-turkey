@@ -21,6 +21,18 @@ const fadeUp = (delay = 0) => ({
 
 const PARTNER_PROGRAMS = [
   {
+    id: "tiktok-shop",
+    badge: "Ön Başvurular Açık",
+    badgeBg: "bg-white text-[#FE2C55]",
+    cardBg: "bg-[#0B0B0C]",
+    title: "TikTok Shop Affiliate Programı",
+    logoSrc: "",
+    invertLogo: false,
+    desc: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. iMediaff Türkiye, TikTok Shop için marka ve içerik üreticisi ön başvurularını toplamaya başladı.",
+    subDesc: "Türkiye'de açılış öncesi yerini al, ilk fırsatlardan haberdar olan creator'lar arasında ol.",
+    features: ["Alışveriş videoları", "LIVE Shopping", "Ürün bağlantısı ile komisyon", "Ajans yönlendirmesi"],
+  },
+  {
     id: "trendyol",
     badge: "Resmi Partner Ajans",
     badgeBg: "bg-white text-[#FE9417]",
@@ -55,18 +67,6 @@ const PARTNER_PROGRAMS = [
     desc: "iMediaff Türkiye, N11 affiliate programı kapsamında içerik üreticilerine özel kupon kodları, kategori bazlı komisyon avantajları ve operasyonel rehberlik sunar.",
     subDesc: "Kupon, kampanya ve özel gün aktivasyonlarıyla kitlenize en uygun fırsatları sunarken, performansa dayalı kazanç modelinizi güçlendirin.",
     features: ["Kupon & kampanya desteği", "Özel komisyon modelleri", "Performans raporlama", "Hızlı onay"],
-  },
-  {
-    id: "tiktok-shop",
-    badge: "Ön Başvurular Açık",
-    badgeBg: "bg-white text-[#FE2C55]",
-    cardBg: "bg-[#0B0B0C]",
-    title: "TikTok Shop Affiliate Programı",
-    logoSrc: "",
-    invertLogo: false,
-    desc: "Kısa videoların ve canlı yayınlarınla ürün tanıt, bağlantından gerçekleşen uygun satışlardan komisyon kazan. iMediaff Türkiye, TikTok Shop için marka ve içerik üreticisi ön başvurularını toplamaya başladı.",
-    subDesc: "Türkiye'de açılış öncesi yerini al, ilk fırsatlardan haberdar olan creator'lar arasında ol.",
-    features: ["Alışveriş videoları", "LIVE Shopping", "Ürün bağlantısı ile komisyon", "Ajans yönlendirmesi"],
   },
 ]
 

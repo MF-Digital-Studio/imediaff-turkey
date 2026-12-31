@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { label: "Hakkımızda", href: "/about" },
   { label: "Markalar", href: "/brands" },
   { label: "Affiliate Programları", href: "/affiliate-programs" },
+  { label: "TikTok Shop", href: "/tiktok-shop", lang: "en" },
   { label: "İçerik Üreticileri", href: "/talent" },
   { label: "Blog", href: "/blog" },
   { label: "İletişim", href: "/contact" },
@@ -188,8 +189,9 @@ export default function SiteNav() {
                 <Link
                   key={`${item.label}-${item.href}`}
                   href={item.href}
+                  lang={item.lang}
                   className={cn(
-                    "group nav-link-underline py-2 text-[13px] px-[10px] font-medium tracking-wide transition-colors",
+                    "group nav-link-underline whitespace-nowrap py-2 text-[13px] px-2 min-[1200px]:px-[10px] font-medium tracking-wide transition-colors",
                     active && "active",
                     isLightNav
                       ? active
@@ -317,6 +319,7 @@ export default function SiteNav() {
                     ) : (
                       <Link
                         href={item.href}
+                        lang={item.lang}
                         onClick={() => setOpen(false)}
                         className="group block w-full py-3 text-[clamp(28px,8vw,48px)] font-bold uppercase leading-none tracking-tighter text-white hover:bg-gradient-to-r hover:from-[#FB430A] hover:via-[#FB430A] hover:to-[#FB430A] hover:bg-clip-text hover:text-transparent transition-all duration-300"
                       >

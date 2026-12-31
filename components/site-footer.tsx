@@ -12,6 +12,7 @@ const FOOTER_LINKS: Record<string, FooterItem[]> = {
     { label: "Ana Sayfa", href: "/" },
     { label: "Hakkımızda", href: "/about" },
     { label: "Markalar", href: "/brands" },
+    { label: "TikTok Shop", href: "/tiktok-shop" },
     { label: "Blog", href: "/blog" },
   ],
   "Hizmetler": [
@@ -19,8 +20,8 @@ const FOOTER_LINKS: Record<string, FooterItem[]> = {
       label: "Affiliate Pazarlama",
       href: "/affiliate-programs",
       children: [
-        { label: "Tüm Programlar", href: "/affiliate-programs" },
         { label: "TikTok Shop", href: "/tiktok-shop" },
+        { label: "Tüm Programlar", href: "/affiliate-programs" },
       ],
     },
     { label: "Influencer İş Birlikleri", href: "/contact" },
